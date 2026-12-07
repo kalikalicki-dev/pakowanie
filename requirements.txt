@@ -1,0 +1,5 @@
+PyQt6>=6.6
+reportlab>=4.0
+pytest>=8
+# budowanie exe/instalatora (build_exe.bat instaluje sam): pyinstaller>=6
+# openpyxl tylko do jednorazowego importu ze starego arkusza (zrodla) — opcjonalne

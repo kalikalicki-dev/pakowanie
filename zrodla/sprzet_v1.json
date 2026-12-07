@@ -1,0 +1,2512 @@
+{
+ "wersja": 1,
+ "sporty": [
+  "Bieganie w górach",
+  "Rower",
+  "Narty (skitury)",
+  "Basen / open water",
+  "Wspinanie latem",
+  "Wspinanie zimą",
+  "Zawody rowerowe (Poland Bike)",
+  "Zawody ultra - bieganie",
+  "Zawody ultra - rower",
+  "Zawody ultra - triathlon",
+  "Multisport z rodziną"
+ ],
+ "kraje": [
+  "Polska",
+  "Zagranica"
+ ],
+ "noclegi": [
+  "Kwatera / pensjonat",
+  "Camping",
+  "Dziko (namiot)"
+ ],
+ "kategorie": [
+  "Dokumenty i formalności",
+  "Elektronika",
+  "Bezpieczeństwo i apteczka",
+  "Leki",
+  "Odzież",
+  "Obuwie",
+  "Plecaki i transport",
+  "Bieganie",
+  "Rower",
+  "Narty i lód",
+  "Pływanie",
+  "Wspinanie",
+  "Camping i biwak",
+  "Higiena i różne"
+ ],
+ "pozycje": [
+  {
+   "id": "dowod-osobisty-paszport",
+   "kategoria": "Dokumenty i formalności",
+   "nazwa": "Dowód osobisty / paszport",
+   "uwaga": "w PL wystarczy mObywatel",
+   "sporty": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": true,
+   "noclegi": []
+  },
+  {
+   "id": "prawo-jazdy",
+   "kategoria": "Dokumenty i formalności",
+   "nazwa": "Prawo jazdy",
+   "uwaga": "w PL wystarczy mObywatel",
+   "sporty": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": true,
+   "noclegi": []
+  },
+  {
+   "id": "dowod-rejestracyjny-polisa-oc",
+   "kategoria": "Dokumenty i formalności",
+   "nazwa": "Dowód rejestracyjny + polisa OC",
+   "uwaga": "w PL wystarczy mObywatel",
+   "sporty": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": true,
+   "noclegi": []
+  },
+  {
+   "id": "karta-ekuz",
+   "kategoria": "Dokumenty i formalności",
+   "nazwa": "Karta EKUZ",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": true,
+   "noclegi": []
+  },
+  {
+   "id": "alpenverein-ubezpieczenie-z-ratownictwem",
+   "kategoria": "Dokumenty i formalności",
+   "nazwa": "Alpenverein / ubezpieczenie z ratownictwem górskim",
+   "uwaga": "sprawdzić datę ważności",
+   "sporty": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    10
+   ],
+   "tylko_zagranica": true,
+   "noclegi": []
+  },
+  {
+   "id": "karta-patnicza-eur",
+   "kategoria": "Dokumenty i formalności",
+   "nazwa": "Karta płatnicza EUR",
+   "uwaga": "reszta kart w telefonie",
+   "sporty": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": true,
+   "noclegi": []
+  },
+  {
+   "id": "gotowka-pln-za-granica-eur",
+   "kategoria": "Dokumenty i formalności",
+   "nazwa": "Gotówka (PLN, za granicą EUR)",
+   "uwaga": "schroniska często bez terminala",
+   "sporty": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "winieta-opaty-drogowe-sk-at-si",
+   "kategoria": "Dokumenty i formalności",
+   "nazwa": "Winieta / opłaty drogowe (SK, AT, SI)",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": true,
+   "noclegi": []
+  },
+  {
+   "id": "potwierdzenie-zapisow-numer-startowy",
+   "kategoria": "Dokumenty i formalności",
+   "nazwa": "Potwierdzenie zapisów / numer startowy",
+   "uwaga": "",
+   "sporty": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "telefon-wodoodporne-etui",
+   "kategoria": "Elektronika",
+   "nazwa": "Telefon + wodoodporne etui",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "powerbank-10-20-ah",
+   "kategoria": "Elektronika",
+   "nazwa": "Powerbank 10-20 Ah",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "adowarka-usb-wieloportowa-kable-usb-c-i-",
+   "kategoria": "Elektronika",
+   "nazwa": "Ładowarka USB wieloportowa + kable USB-C i micro",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "zegarek-sportowy-gps-adowarka",
+   "kategoria": "Elektronika",
+   "nazwa": "Zegarek sportowy GPS + ładowarka",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "czoowka-gowna",
+   "kategoria": "Elektronika",
+   "nazwa": "Czołówka (główna)",
+   "uwaga": "",
+   "sporty": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "czoowka-zapasowa-maa-latarka",
+   "kategoria": "Elektronika",
+   "nazwa": "Czołówka zapasowa / mała latarka",
+   "uwaga": "",
+   "sporty": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "baterie-litowe-aa-aaa-3-komplety",
+   "kategoria": "Elektronika",
+   "nazwa": "Baterie litowe AA/AAA - 3 komplety",
+   "uwaga": "litowe: mróz i waga",
+   "sporty": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "suchawki",
+   "kategoria": "Elektronika",
+   "nazwa": "Słuchawki",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    2,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "odtwarzacz-wodoodporny-przewodnictwo-kos",
+   "kategoria": "Elektronika",
+   "nazwa": "Odtwarzacz wodoodporny (przewodnictwo kostne)",
+   "uwaga": "",
+   "sporty": [
+    3
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "kamera-dji-osmo-360",
+   "kategoria": "Elektronika",
+   "nazwa": "Kamera DJI Osmo 360",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "kamera-dji-osmo-action-5",
+   "kategoria": "Elektronika",
+   "nazwa": "Kamera DJI Osmo Action 5",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "do-kamer-akumulatory-selfie-stick-dugi-i",
+   "kategoria": "Elektronika",
+   "nazwa": "Do kamer: akumulatory + selfie stick długi i krótki + mocowanie na kask",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "dron-akumulatory-kontroler",
+   "kategoria": "Elektronika",
+   "nazwa": "Dron + akumulatory + kontroler",
+   "uwaga": "sprawdzić strefy lotów",
+   "sporty": [
+    0,
+    2,
+    4,
+    5,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "radia-pmr-adowarki",
+   "kategoria": "Elektronika",
+   "nazwa": "Radia PMR + ładowarki",
+   "uwaga": "",
+   "sporty": [
+    2,
+    4,
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "mapy-offline-pobrane-na-telefon-i-zegare",
+   "kategoria": "Elektronika",
+   "nazwa": "Mapy offline pobrane na telefon i zegarek",
+   "uwaga": "przed wyjazdem, nie na miejscu",
+   "sporty": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "apteczka-opatrunki-jaowe-plastry",
+   "kategoria": "Bezpieczeństwo i apteczka",
+   "nazwa": "Apteczka: opatrunki jałowe, plastry",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "bandaz-elastyczny",
+   "kategoria": "Bezpieczeństwo i apteczka",
+   "nazwa": "Bandaż elastyczny",
+   "uwaga": "",
+   "sporty": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "folia-nrc-140x200-cm",
+   "kategoria": "Bezpieczeństwo i apteczka",
+   "nazwa": "Folia NRC 140x200 cm",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "gwizdek",
+   "kategoria": "Bezpieczeństwo i apteczka",
+   "nazwa": "Gwizdek",
+   "uwaga": "",
+   "sporty": [
+    0,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "krem-z-filtrem-spf-50-sztyft-na-usta",
+   "kategoria": "Bezpieczeństwo i apteczka",
+   "nazwa": "Krem z filtrem SPF 50 + sztyft na usta",
+   "uwaga": "kat. lodowiec/śnieg",
+   "sporty": [
+    2,
+    3,
+    5,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "srodek-na-kleszcze-i-owady",
+   "kategoria": "Bezpieczeństwo i apteczka",
+   "nazwa": "Środek na kleszcze i owady",
+   "uwaga": "",
+   "sporty": [
+    4,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "elektrolity-tabletki-musujace",
+   "kategoria": "Bezpieczeństwo i apteczka",
+   "nazwa": "Elektrolity / tabletki musujące",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "noz-multitool",
+   "kategoria": "Bezpieczeństwo i apteczka",
+   "nazwa": "Nóż / multitool",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "zapalniczka-zapaki-wodoodporne",
+   "kategoria": "Bezpieczeństwo i apteczka",
+   "nazwa": "Zapalniczka + zapałki wodoodporne",
+   "uwaga": "",
+   "sporty": [
+    2,
+    4,
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "abc-lawinowe-detektor-sonda-opata",
+   "kategoria": "Bezpieczeństwo i apteczka",
+   "nazwa": "ABC lawinowe: detektor + sonda + łopata",
+   "uwaga": "sprawdzić baterie detektora",
+   "sporty": [
+    2,
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "plecak-lawinowy-airbag-elektryczny",
+   "kategoria": "Bezpieczeństwo i apteczka",
+   "nazwa": "Plecak lawinowy airbag (elektryczny)",
+   "uwaga": "naładować przed wyjazdem",
+   "sporty": [
+    2,
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "kask-wspinaczkowy",
+   "kategoria": "Bezpieczeństwo i apteczka",
+   "nazwa": "Kask wspinaczkowy",
+   "uwaga": "",
+   "sporty": [
+    4,
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "kask-rowerowy",
+   "kategoria": "Bezpieczeństwo i apteczka",
+   "nazwa": "Kask rowerowy",
+   "uwaga": "",
+   "sporty": [
+    1,
+    6,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "kask-full-face",
+   "kategoria": "Bezpieczeństwo i apteczka",
+   "nazwa": "Kask full face",
+   "uwaga": "",
+   "sporty": [
+    0,
+    2,
+    7
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "okulary-przeciwsoneczne-kat-3-4",
+   "kategoria": "Bezpieczeństwo i apteczka",
+   "nazwa": "Okulary przeciwsłoneczne kat. 3-4",
+   "uwaga": "kat. 4 na lodowiec",
+   "sporty": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "gogle-zapasowa-szyba",
+   "kategoria": "Bezpieczeństwo i apteczka",
+   "nazwa": "Gogle + zapasowa szyba",
+   "uwaga": "",
+   "sporty": [
+    2,
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "zapasowe-okulary-soczewki",
+   "kategoria": "Bezpieczeństwo i apteczka",
+   "nazwa": "Zapasowe okulary / soczewki",
+   "uwaga": "",
+   "sporty": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "bielizna-termoaktywna-gora",
+   "kategoria": "Odzież",
+   "nazwa": "Bielizna termoaktywna - góra",
+   "uwaga": "",
+   "sporty": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "kalesony-legginsy-termo",
+   "kategoria": "Odzież",
+   "nazwa": "Kalesony / legginsy termo",
+   "uwaga": "",
+   "sporty": [
+    2,
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "polar-midlayer",
+   "kategoria": "Odzież",
+   "nazwa": "Polar / midlayer",
+   "uwaga": "",
+   "sporty": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "softshell",
+   "kategoria": "Odzież",
+   "nazwa": "Softshell",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "kurtka-hardshell-gore-tex",
+   "kategoria": "Odzież",
+   "nazwa": "Kurtka hardshell Gore-Tex",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "kurtka-puchowa-primaloft",
+   "kategoria": "Odzież",
+   "nazwa": "Kurtka puchowa / primaloft",
+   "uwaga": "",
+   "sporty": [
+    2,
+    4,
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "spodnie-narciarskie-skiturowe",
+   "kategoria": "Odzież",
+   "nazwa": "Spodnie narciarskie (skiturowe)",
+   "uwaga": "mają zintegrowane stuptuty",
+   "sporty": [
+    2,
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "szelki-do-spodni",
+   "kategoria": "Odzież",
+   "nazwa": "Szelki do spodni",
+   "uwaga": "",
+   "sporty": [
+    2,
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "spodnie-hardshell",
+   "kategoria": "Odzież",
+   "nazwa": "Spodnie hardshell",
+   "uwaga": "",
+   "sporty": [
+    4,
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "spodnie-trekkingowe-softshell",
+   "kategoria": "Odzież",
+   "nazwa": "Spodnie trekkingowe / softshell",
+   "uwaga": "",
+   "sporty": [
+    4,
+    5,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "spodnie-do-biegania-dugie",
+   "kategoria": "Odzież",
+   "nazwa": "Spodnie do biegania długie",
+   "uwaga": "",
+   "sporty": [
+    0,
+    7,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "spodnie-do-biegania-z-ochraniaczami",
+   "kategoria": "Odzież",
+   "nazwa": "Spodnie do biegania z ochraniaczami",
+   "uwaga": "",
+   "sporty": [
+    0,
+    7
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "ochraniacze-na-nadgarstki",
+   "kategoria": "Odzież",
+   "nazwa": "Ochraniacze na nadgarstki",
+   "uwaga": "",
+   "sporty": [
+    0,
+    7
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "ochraniacze-na-kostki",
+   "kategoria": "Odzież",
+   "nazwa": "Ochraniacze na kostki",
+   "uwaga": "",
+   "sporty": [
+    0,
+    7
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "spodenki-do-biegania-krotkie",
+   "kategoria": "Odzież",
+   "nazwa": "Spodenki do biegania krótkie",
+   "uwaga": "",
+   "sporty": [
+    0,
+    7,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "koszulka-techniczna-x2",
+   "kategoria": "Odzież",
+   "nazwa": "Koszulka techniczna x2",
+   "uwaga": "",
+   "sporty": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "spodenki-rowerowe-z-wkadka",
+   "kategoria": "Odzież",
+   "nazwa": "Spodenki rowerowe z wkładką",
+   "uwaga": "",
+   "sporty": [
+    1,
+    6,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "koszulka-rowerowa",
+   "kategoria": "Odzież",
+   "nazwa": "Koszulka rowerowa",
+   "uwaga": "",
+   "sporty": [
+    1,
+    6,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "bluza-kurtka-rowerowa",
+   "kategoria": "Odzież",
+   "nazwa": "Bluza / kurtka rowerowa",
+   "uwaga": "",
+   "sporty": [
+    1,
+    6,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "rekawki-i-nogawki",
+   "kategoria": "Odzież",
+   "nazwa": "Rękawki i nogawki",
+   "uwaga": "",
+   "sporty": [
+    1,
+    6,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "kamizelka-odblaskowa",
+   "kategoria": "Odzież",
+   "nazwa": "Kamizelka odblaskowa",
+   "uwaga": "",
+   "sporty": [
+    1,
+    8,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "rekawiczki-rowerowe",
+   "kategoria": "Odzież",
+   "nazwa": "Rękawiczki rowerowe",
+   "uwaga": "",
+   "sporty": [
+    1,
+    6,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "rekawice-zimowe-cienkie-pod-spod",
+   "kategoria": "Odzież",
+   "nazwa": "Rękawice zimowe + cienkie pod spód",
+   "uwaga": "",
+   "sporty": [
+    2,
+    4,
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "czapka-ciepa",
+   "kategoria": "Odzież",
+   "nazwa": "Czapka ciepła",
+   "uwaga": "",
+   "sporty": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "opaska-na-gowe-czapka-z-daszkiem",
+   "kategoria": "Odzież",
+   "nazwa": "Opaska na głowę / czapka z daszkiem",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    2,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "buff-komin-x2",
+   "kategoria": "Odzież",
+   "nazwa": "Buff / komin x2",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "skarpety-biegowe-x2",
+   "kategoria": "Odzież",
+   "nazwa": "Skarpety biegowe x2",
+   "uwaga": "",
+   "sporty": [
+    0,
+    7,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "skarpety-rowerowe-x2",
+   "kategoria": "Odzież",
+   "nazwa": "Skarpety rowerowe x2",
+   "uwaga": "",
+   "sporty": [
+    1,
+    6,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "skarpety-narciarskie-x2",
+   "kategoria": "Odzież",
+   "nazwa": "Skarpety narciarskie x2",
+   "uwaga": "",
+   "sporty": [
+    2
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "skarpetki-ogrzewane-na-baterie",
+   "kategoria": "Odzież",
+   "nazwa": "Skarpetki ogrzewane na baterię",
+   "uwaga": "naładować",
+   "sporty": [
+    2,
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "skarpety-trekkingowe-weniane-x2",
+   "kategoria": "Odzież",
+   "nazwa": "Skarpety trekkingowe wełniane x2",
+   "uwaga": "",
+   "sporty": [
+    4,
+    5,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "bielizna-zapasowa",
+   "kategoria": "Odzież",
+   "nazwa": "Bielizna zapasowa",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "ubranie-na-zmiane-po-wysiku",
+   "kategoria": "Odzież",
+   "nazwa": "Ubranie na zmianę po wysiłku",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "stuptuty-getry",
+   "kategoria": "Odzież",
+   "nazwa": "Stuptuty / getry",
+   "uwaga": "",
+   "sporty": [
+    0,
+    5,
+    7
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "buty-trailowe",
+   "kategoria": "Obuwie",
+   "nazwa": "Buty trailowe",
+   "uwaga": "",
+   "sporty": [
+    0,
+    7,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "buty-rowerowe-spd",
+   "kategoria": "Obuwie",
+   "nazwa": "Buty rowerowe SPD",
+   "uwaga": "",
+   "sporty": [
+    1,
+    6,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "buty-skiturowe",
+   "kategoria": "Obuwie",
+   "nazwa": "Buty skiturowe",
+   "uwaga": "",
+   "sporty": [
+    2
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "buty-wysokogorskie-pod-raki-automat",
+   "kategoria": "Obuwie",
+   "nazwa": "Buty wysokogórskie pod raki automat",
+   "uwaga": "",
+   "sporty": [
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "buty-wspinaczkowe",
+   "kategoria": "Obuwie",
+   "nazwa": "Buty wspinaczkowe",
+   "uwaga": "",
+   "sporty": [
+    4
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "kroksy",
+   "kategoria": "Obuwie",
+   "nazwa": "Kroksy",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "suszarka-do-butow",
+   "kategoria": "Obuwie",
+   "nazwa": "Suszarka do butów",
+   "uwaga": "",
+   "sporty": [
+    0,
+    2,
+    4,
+    5,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "plecak-biegowy-12-20-l-kamizelka",
+   "kategoria": "Plecaki i transport",
+   "nazwa": "Plecak biegowy 12-20 l (kamizelka)",
+   "uwaga": "",
+   "sporty": [
+    0,
+    7,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "plecak-mammut-45-l",
+   "kategoria": "Plecaki i transport",
+   "nazwa": "Plecak Mammut 45 l",
+   "uwaga": "",
+   "sporty": [
+    4,
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "lekki-plecak-wspinaczkowy-letni",
+   "kategoria": "Plecaki i transport",
+   "nazwa": "Lekki plecak wspinaczkowy (letni)",
+   "uwaga": "",
+   "sporty": [
+    4
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "sakwy-torby-bikepacking",
+   "kategoria": "Plecaki i transport",
+   "nazwa": "Sakwy / torby bikepacking",
+   "uwaga": "",
+   "sporty": [
+    8
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "worki-wodoszczelne-dry-bag",
+   "kategoria": "Plecaki i transport",
+   "nazwa": "Worki wodoszczelne (dry bag)",
+   "uwaga": "",
+   "sporty": [
+    3,
+    4,
+    5,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "pokrowiec-przeciwdeszczowy-na-plecak",
+   "kategoria": "Plecaki i transport",
+   "nazwa": "Pokrowiec przeciwdeszczowy na plecak",
+   "uwaga": "",
+   "sporty": [
+    0,
+    4,
+    5,
+    7,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "torba-na-basen",
+   "kategoria": "Plecaki i transport",
+   "nazwa": "Torba na basen",
+   "uwaga": "",
+   "sporty": [
+    3
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "uchwyt-pokrowiec-na-telefon-do-roweru",
+   "kategoria": "Plecaki i transport",
+   "nazwa": "Uchwyt / pokrowiec na telefon do roweru",
+   "uwaga": "",
+   "sporty": [
+    1,
+    6,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "kije-biegowe-skadane",
+   "kategoria": "Bieganie",
+   "nazwa": "Kije biegowe składane",
+   "uwaga": "",
+   "sporty": [
+    0,
+    7
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "miekkie-flaski-bidony-x2",
+   "kategoria": "Bieganie",
+   "nazwa": "Miękkie flaski / bidony x2",
+   "uwaga": "",
+   "sporty": [
+    0,
+    7,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "pas-biegowy",
+   "kategoria": "Bieganie",
+   "nazwa": "Pas biegowy",
+   "uwaga": "",
+   "sporty": [
+    7,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "zele-i-batony-energetyczne",
+   "kategoria": "Bieganie",
+   "nazwa": "Żele i batony energetyczne",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "krem-balsam-przeciw-otarciom",
+   "kategoria": "Bieganie",
+   "nazwa": "Krem / balsam przeciw otarciom",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    6,
+    7,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "rower-przeglad-przed-wyjazdem",
+   "kategoria": "Rower",
+   "nazwa": "Rower - przegląd przed wyjazdem",
+   "uwaga": "hamulce, przerzutki, momenty",
+   "sporty": [
+    1,
+    6,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "bidony-x2-koszyki",
+   "kategoria": "Rower",
+   "nazwa": "Bidony x2 + koszyki",
+   "uwaga": "",
+   "sporty": [
+    1,
+    6,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "licznik-uchwyt-adowarka",
+   "kategoria": "Rower",
+   "nazwa": "Licznik + uchwyt + ładowarka",
+   "uwaga": "",
+   "sporty": [
+    1,
+    6,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "swiata-przod-i-ty-adowarka",
+   "kategoria": "Rower",
+   "nazwa": "Światła przód i tył + ładowarka",
+   "uwaga": "",
+   "sporty": [
+    1,
+    8,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "zapiecie-do-roweru",
+   "kategoria": "Rower",
+   "nazwa": "Zapięcie do roweru",
+   "uwaga": "",
+   "sporty": [
+    1,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "pompka-podogowa-duza",
+   "kategoria": "Rower",
+   "nazwa": "Pompka podłogowa (duża)",
+   "uwaga": "zostaje w aucie",
+   "sporty": [
+    1,
+    6,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "pompka-maa-co2-naboje",
+   "kategoria": "Rower",
+   "nazwa": "Pompka mała / CO2 + naboje",
+   "uwaga": "",
+   "sporty": [
+    1,
+    6,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "detki-nowe-x2",
+   "kategoria": "Rower",
+   "nazwa": "Dętki nowe x2",
+   "uwaga": "",
+   "sporty": [
+    1,
+    6,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "stare-detki-na-atki-i-podkadki",
+   "kategoria": "Rower",
+   "nazwa": "Stare dętki (na łatki i podkładki)",
+   "uwaga": "",
+   "sporty": [
+    1,
+    6,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "yzki-do-opon",
+   "kategoria": "Rower",
+   "nazwa": "Łyżki do opon",
+   "uwaga": "",
+   "sporty": [
+    1,
+    6,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "zestaw-atek-knoty-tubeless",
+   "kategoria": "Rower",
+   "nazwa": "Zestaw łatek / knoty tubeless",
+   "uwaga": "",
+   "sporty": [
+    1,
+    6,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "opona-zapasowa",
+   "kategoria": "Rower",
+   "nazwa": "Opona zapasowa",
+   "uwaga": "tylko z supportem",
+   "sporty": [
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "klucze-imbusowe-multitool-rowerowy",
+   "kategoria": "Rower",
+   "nazwa": "Klucze imbusowe / multitool rowerowy",
+   "uwaga": "",
+   "sporty": [
+    1,
+    6,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "kombinerki-trytytki",
+   "kategoria": "Rower",
+   "nazwa": "Kombinerki + trytytki",
+   "uwaga": "",
+   "sporty": [
+    1,
+    6,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "smar-do-ancucha-szmata",
+   "kategoria": "Rower",
+   "nazwa": "Smar do łańcucha + szmata",
+   "uwaga": "",
+   "sporty": [
+    1,
+    6,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "numer-startowy-mocowania-opaski-agrafki",
+   "kategoria": "Rower",
+   "nazwa": "Numer startowy + mocowania (opaski, agrafki)",
+   "uwaga": "",
+   "sporty": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "narty-wiazania",
+   "kategoria": "Narty i lód",
+   "nazwa": "Narty + wiązania",
+   "uwaga": "",
+   "sporty": [
+    2
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "foki-zapasowy-klej",
+   "kategoria": "Narty i lód",
+   "nazwa": "Foki + zapasowy klej",
+   "uwaga": "",
+   "sporty": [
+    2
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "kije-z-duzymi-talerzykami",
+   "kategoria": "Narty i lód",
+   "nazwa": "Kije z dużymi talerzykami",
+   "uwaga": "",
+   "sporty": [
+    2
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "harszle",
+   "kategoria": "Narty i lód",
+   "nazwa": "Harszle",
+   "uwaga": "",
+   "sporty": [
+    2
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "raki",
+   "kategoria": "Narty i lód",
+   "nazwa": "Raki",
+   "uwaga": "dopasować do butów PRZED wyjazdem",
+   "sporty": [
+    2,
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "czekan",
+   "kategoria": "Narty i lód",
+   "nazwa": "Czekan",
+   "uwaga": "",
+   "sporty": [
+    2,
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "dziaby-narzedzia-lodowe",
+   "kategoria": "Narty i lód",
+   "nazwa": "Dziaby (narzędzia lodowe)",
+   "uwaga": "",
+   "sporty": [
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "sruby-lodowe",
+   "kategoria": "Narty i lód",
+   "nazwa": "Śruby lodowe",
+   "uwaga": "",
+   "sporty": [
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "wosk",
+   "kategoria": "Narty i lód",
+   "nazwa": "Wosk",
+   "uwaga": "",
+   "sporty": [
+    2
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "zestaw-naprawczy-sruby-imbusy-opaski-dru",
+   "kategoria": "Narty i lód",
+   "nazwa": "Zestaw naprawczy: śruby, imbusy, opaski, drut",
+   "uwaga": "",
+   "sporty": [
+    2
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "kapielowki",
+   "kategoria": "Pływanie",
+   "nazwa": "Kąpielówki",
+   "uwaga": "",
+   "sporty": [
+    3,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "czepek",
+   "kategoria": "Pływanie",
+   "nazwa": "Czepek",
+   "uwaga": "",
+   "sporty": [
+    3,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "okulary-basenowe-zapasowe",
+   "kategoria": "Pływanie",
+   "nazwa": "Okulary basenowe + zapasowe",
+   "uwaga": "",
+   "sporty": [
+    3
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "okulary-open-water-szerokie-pole-lustrza",
+   "kategoria": "Pływanie",
+   "nazwa": "Okulary open water (szerokie pole, lustrzanki)",
+   "uwaga": "",
+   "sporty": [
+    3,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "pianka-do-pywania",
+   "kategoria": "Pływanie",
+   "nazwa": "Pianka do pływania",
+   "uwaga": "",
+   "sporty": [
+    3,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "wazelina-lubrykant-pod-pianke",
+   "kategoria": "Pływanie",
+   "nazwa": "Wazelina / lubrykant pod piankę",
+   "uwaga": "kark i pachy",
+   "sporty": [
+    3,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "bojka-asekuracyjna-z-sucha-kieszenia",
+   "kategoria": "Pływanie",
+   "nazwa": "Bojka asekuracyjna z suchą kieszenią",
+   "uwaga": "",
+   "sporty": [
+    3
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "petwy",
+   "kategoria": "Pływanie",
+   "nazwa": "Płetwy",
+   "uwaga": "",
+   "sporty": [
+    3
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "apki-paddles",
+   "kategoria": "Pływanie",
+   "nazwa": "Łapki (paddles)",
+   "uwaga": "",
+   "sporty": [
+    3
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "rurka-czoowa",
+   "kategoria": "Pływanie",
+   "nazwa": "Rurka czołowa",
+   "uwaga": "",
+   "sporty": [
+    3
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "deska-pull-buoy",
+   "kategoria": "Pływanie",
+   "nazwa": "Deska + pull buoy",
+   "uwaga": "",
+   "sporty": [
+    3
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "neopren-czepek-skarpetki-rekawiczki",
+   "kategoria": "Pływanie",
+   "nazwa": "Neopren: czepek, skarpetki, rękawiczki",
+   "uwaga": "woda poniżej 16 °C",
+   "sporty": [
+    3
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "uprzaz-x2",
+   "kategoria": "Wspinanie",
+   "nazwa": "Uprząż x2",
+   "uwaga": "",
+   "sporty": [
+    4
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "uprzaz-lekka-lodowcowa",
+   "kategoria": "Wspinanie",
+   "nazwa": "Uprząż lekka (lodowcowa)",
+   "uwaga": "",
+   "sporty": [
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "zestaw-ferratowy-z-absorberem-x2",
+   "kategoria": "Wspinanie",
+   "nazwa": "Zestaw ferratowy z absorberem x2",
+   "uwaga": "sprawdzić datę produkcji taśm",
+   "sporty": [
+    4
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "rekawiczki-ferratowe",
+   "kategoria": "Wspinanie",
+   "nazwa": "Rękawiczki ferratowe",
+   "uwaga": "",
+   "sporty": [
+    0,
+    4,
+    7
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "lina-dynamiczna",
+   "kategoria": "Wspinanie",
+   "nazwa": "Lina dynamiczna",
+   "uwaga": "",
+   "sporty": [
+    4
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "lina-statyczna",
+   "kategoria": "Wspinanie",
+   "nazwa": "Lina statyczna",
+   "uwaga": "",
+   "sporty": [
+    4
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "lina-lodowcowa-30-50-m",
+   "kategoria": "Wspinanie",
+   "nazwa": "Lina lodowcowa 30-50 m",
+   "uwaga": "",
+   "sporty": [
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "repsznur-lina-pomocnicza-10-m",
+   "kategoria": "Wspinanie",
+   "nazwa": "Repsznur / lina pomocnicza 10 m",
+   "uwaga": "",
+   "sporty": [
+    4,
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "tasmy-i-petle-x4",
+   "kategoria": "Wspinanie",
+   "nazwa": "Taśmy i pętle x4",
+   "uwaga": "",
+   "sporty": [
+    4,
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "ekspresy-x9",
+   "kategoria": "Wspinanie",
+   "nazwa": "Ekspresy x9",
+   "uwaga": "",
+   "sporty": [
+    4
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "karabinki-hms-x4",
+   "kategoria": "Wspinanie",
+   "nazwa": "Karabinki HMS x4",
+   "uwaga": "",
+   "sporty": [
+    4,
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "karabinki-stalowe",
+   "kategoria": "Wspinanie",
+   "nazwa": "Karabinki stalowe",
+   "uwaga": "",
+   "sporty": [
+    4
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "reverso-przyrzad-asekuracyjny",
+   "kategoria": "Wspinanie",
+   "nazwa": "Reverso / przyrząd asekuracyjny",
+   "uwaga": "",
+   "sporty": [
+    4,
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "przyrzady-zaciskowe-tibloc-micro-traxion",
+   "kategoria": "Wspinanie",
+   "nazwa": "Przyrządy zaciskowe (Tibloc, Micro Traxion)",
+   "uwaga": "wyciąganie ze szczeliny",
+   "sporty": [
+    4,
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "bloczek-rolki-do-wyciagania",
+   "kategoria": "Wspinanie",
+   "nazwa": "Bloczek + rolki do wyciągania",
+   "uwaga": "",
+   "sporty": [
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "magnezja-woreczek",
+   "kategoria": "Wspinanie",
+   "nazwa": "Magnezja + woreczek",
+   "uwaga": "",
+   "sporty": [
+    4
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "namiot-sledzie-odciagi",
+   "kategoria": "Camping i biwak",
+   "nazwa": "Namiot + śledzie + odciągi",
+   "uwaga": "",
+   "sporty": [
+    4,
+    5,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "spiwor",
+   "kategoria": "Camping i biwak",
+   "nazwa": "Śpiwór",
+   "uwaga": "temperatura komfortu do warunków",
+   "sporty": [
+    4,
+    5,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "karimata-materac",
+   "kategoria": "Camping i biwak",
+   "nazwa": "Karimata / materac",
+   "uwaga": "",
+   "sporty": [
+    4,
+    5,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "pachta-biwakowa-kokon-awaryjny",
+   "kategoria": "Camping i biwak",
+   "nazwa": "Płachta biwakowa / kokon awaryjny",
+   "uwaga": "",
+   "sporty": [
+    4,
+    5,
+    7,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "kuchenka-gazowa-jetboil",
+   "kategoria": "Camping i biwak",
+   "nazwa": "Kuchenka gazowa / Jetboil",
+   "uwaga": "",
+   "sporty": [
+    4,
+    5,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "kartusze-gazowe-x2",
+   "kategoria": "Camping i biwak",
+   "nazwa": "Kartusze gazowe x2",
+   "uwaga": "nie przewieziesz samolotem",
+   "sporty": [
+    4,
+    5,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "menazki-sztucce-kubek",
+   "kategoria": "Camping i biwak",
+   "nazwa": "Menażki + sztućce + kubek",
+   "uwaga": "",
+   "sporty": [
+    4,
+    5,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "ostry-noz-maa-deska",
+   "kategoria": "Camping i biwak",
+   "nazwa": "Ostry nóż + mała deska",
+   "uwaga": "",
+   "sporty": [
+    4,
+    5,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "zmywak-pyn-reczniki-papierowe",
+   "kategoria": "Camping i biwak",
+   "nazwa": "Zmywak + płyn + ręczniki papierowe",
+   "uwaga": "",
+   "sporty": [
+    4,
+    5,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "siedzisko-kawaek-karimaty",
+   "kategoria": "Camping i biwak",
+   "nazwa": "Siedzisko / kawałek karimaty",
+   "uwaga": "",
+   "sporty": [
+    4,
+    5,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "worki-butelki-na-wode-2-l",
+   "kategoria": "Camping i biwak",
+   "nazwa": "Worki / butelki na wodę 2 l",
+   "uwaga": "na lodowcu nie ma kranu",
+   "sporty": [
+    4,
+    5,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": [
+    2
+   ]
+  },
+  {
+   "id": "papier-toaletowy-worek-na-smieci",
+   "kategoria": "Camping i biwak",
+   "nazwa": "Papier toaletowy + worek na śmieci",
+   "uwaga": "",
+   "sporty": [
+    0,
+    4,
+    5,
+    7,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": [
+    2
+   ]
+  },
+  {
+   "id": "karty-kosci-gry-planszowe",
+   "kategoria": "Camping i biwak",
+   "nazwa": "Karty, kości, gry planszowe",
+   "uwaga": "",
+   "sporty": [
+    4,
+    5,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "recznik-szybkoschnacy",
+   "kategoria": "Higiena i różne",
+   "nazwa": "Ręcznik szybkoschnący",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "kosmetyczka-szczoteczka-pasta-zel-dezodo",
+   "kategoria": "Higiena i różne",
+   "nazwa": "Kosmetyczka: szczoteczka, pasta, żel, dezodorant",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "chusteczki-nawilzane",
+   "kategoria": "Higiena i różne",
+   "nazwa": "Chusteczki nawilżane",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "krem-ochronny-do-twarzy",
+   "kategoria": "Higiena i różne",
+   "nazwa": "Krem ochronny do twarzy",
+   "uwaga": "mróz i wiatr",
+   "sporty": [
+    2,
+    5
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "perfumy",
+   "kategoria": "Higiena i różne",
+   "nazwa": "Perfumy",
+   "uwaga": "",
+   "sporty": [
+    3
+   ],
+   "tylko_zagranica": false,
+   "noclegi": [
+    0
+   ]
+  },
+  {
+   "id": "worki-na-mokre-i-brudne-rzeczy",
+   "kategoria": "Higiena i różne",
+   "nazwa": "Worki na mokre i brudne rzeczy",
+   "uwaga": "",
+   "sporty": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "tasma-naprawcza-duct-tape",
+   "kategoria": "Higiena i różne",
+   "nazwa": "Taśma naprawcza (duct tape)",
+   "uwaga": "",
+   "sporty": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  },
+  {
+   "id": "iga-nitka-agrafki",
+   "kategoria": "Higiena i różne",
+   "nazwa": "Igła, nitka, agrafki",
+   "uwaga": "",
+   "sporty": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "tylko_zagranica": false,
+   "noclegi": []
+  }
+ ]
+}

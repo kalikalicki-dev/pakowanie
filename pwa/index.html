@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12161C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pakowanie">
+<title>Bieganie w górach</title>
+<style>
+:root{--bg:#12161C;--panel:#1A2029;--panel2:#222A35;--line:#2E3844;--txt:#E8EDF2;--dim:#8A97A6;--acc:#EF7C00;--ok:#3FA45B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:10;background:rgba(18,22,28,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 10px) 0 0}
+.bar{display:flex;align-items:baseline;gap:10px;padding:0 14px 6px}
+.bar h1{margin:0;font-size:19px;font-weight:650;letter-spacing:-.01em}
+.bar .cnt{margin-left:auto;font-size:14px;color:var(--dim);white-space:nowrap}
+.bar .cnt b{color:var(--acc);font-weight:650}
+.sub{padding:0 14px 8px;font-size:13px;color:var(--dim)}
+.sub span{display:inline-block;margin-right:10px}
+.prog{height:3px;background:var(--panel2)}
+.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .25s}
+main{padding:6px 0 90px}
+h2{margin:0;padding:20px 14px 6px;font-size:12.5px;font-weight:700;letter-spacing:.07em;color:var(--dim);text-transform:uppercase}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:flex-start;gap:12px;padding:13px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+li:active{background:var(--panel)}
+.box{flex:0 0 22px;height:22px;margin-top:1px;border-radius:6px;border:1.5px solid var(--dim);display:flex;align-items:center;justify-content:center}
+.box svg{width:14px;height:14px;display:none}
+li.on .box{background:var(--ok);border-color:var(--ok)}
+li.on .box svg{display:block}
+.txt{flex:1;min-width:0}
+.n{font-weight:500}
+.u{font-size:13.5px;color:var(--dim);margin-top:2px}
+li.on .n{color:var(--dim);text-decoration:line-through}
+body.hide li.on{display:none}
+footer{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 14px calc(env(safe-area-inset-bottom) + 10px);background:rgba(18,22,28,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+button{flex:1;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font:inherit;font-size:14.5px;font-weight:550}
+button.acc{border-color:var(--acc);color:var(--acc)}
+.ver{padding:16px 14px;font-size:12px;color:var(--dim);text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"><h1>Bieganie w górach</h1><div class="cnt"><b id="done">0</b> / <span id="total">0</span></div></div>
+  <div class="sub"><span>Bieganie w górach</span><span>Polska</span><span>Kwatera / pensjonat</span></div>
+  <div class="prog"><i id="prog"></i></div>
+</header>
+<main id="main"></main>
+<footer>
+  <button id="hide">Ukryj odhaczone</button>
+  <button id="reset" class="acc">Wyczyść odhaczenia</button>
+</footer>
+<div class="ver">wygenerowano 2026-09-08 · 57 pozycji</div>
+<script>
+const KEY = "pakowanie:655d397c84";
+const DATA = [["Dokumenty i formalności", [{"id": "gotowka-pln-za-granica-eur", "n": "Gotówka (PLN, za granicą EUR)", "u": "schroniska często bez terminala"}]], ["Elektronika", [{"id": "telefon-wodoodporne-etui", "n": "Telefon + wodoodporne etui", "u": ""}, {"id": "powerbank-10-20-ah", "n": "Powerbank 10-20 Ah", "u": ""}, {"id": "adowarka-usb-wieloportowa-kable-usb-c-i-", "n": "Ładowarka USB wieloportowa + kable USB-C i micro", "u": ""}, {"id": "zegarek-sportowy-gps-adowarka", "n": "Zegarek sportowy GPS + ładowarka", "u": ""}, {"id": "czoowka-gowna", "n": "Czołówka (główna)", "u": ""}, {"id": "czoowka-zapasowa-maa-latarka", "n": "Czołówka zapasowa / mała latarka", "u": ""}, {"id": "baterie-litowe-aa-aaa-3-komplety", "n": "Baterie litowe AA/AAA - 3 komplety", "u": "litowe: mróz i waga"}, {"id": "suchawki", "n": "Słuchawki", "u": ""}, {"id": "kamera-dji-osmo-360", "n": "Kamera DJI Osmo 360", "u": ""}, {"id": "kamera-dji-osmo-action-5", "n": "Kamera DJI Osmo Action 5", "u": ""}, {"id": "do-kamer-akumulatory-selfie-stick-dugi-i", "n": "Do kamer: akumulatory + selfie stick długi i krótki + mocowanie na kask", "u": ""}, {"id": "dron-akumulatory-kontroler", "n": "Dron + akumulatory + kontroler", "u": "sprawdzić strefy lotów"}, {"id": "mapy-offline-pobrane-na-telefon-i-zegare", "n": "Mapy offline pobrane na telefon i zegarek", "u": "przed wyjazdem, nie na miejscu"}]], ["Bezpieczeństwo i apteczka", [{"id": "apteczka-opatrunki-jaowe-plastry", "n": "Apteczka: opatrunki jałowe, plastry", "u": ""}, {"id": "folia-nrc-140x200-cm", "n": "Folia NRC 140x200 cm", "u": ""}, {"id": "gwizdek", "n": "Gwizdek", "u": ""}, {"id": "elektrolity-tabletki-musujace", "n": "Elektrolity / tabletki musujące", "u": ""}, {"id": "noz-multitool", "n": "Nóż / multitool", "u": ""}, {"id": "kask-full-face", "n": "Kask full face", "u": ""}, {"id": "okulary-przeciwsoneczne-kat-3-4", "n": "Okulary przeciwsłoneczne kat. 3-4", "u": "kat. 4 na lodowiec"}, {"id": "zapasowe-okulary-soczewki", "n": "Zapasowe okulary / soczewki", "u": ""}]], ["Odzież", [{"id": "bielizna-termoaktywna-gora", "n": "Bielizna termoaktywna - góra", "u": ""}, {"id": "polar-midlayer", "n": "Polar / midlayer", "u": ""}, {"id": "softshell", "n": "Softshell", "u": ""}, {"id": "kurtka-hardshell-gore-tex", "n": "Kurtka hardshell Gore-Tex", "u": ""}, {"id": "spodnie-do-biegania-dugie", "n": "Spodnie do biegania długie", "u": ""}, {"id": "spodnie-do-biegania-z-ochraniaczami", "n": "Spodnie do biegania z ochraniaczami", "u": ""}, {"id": "ochraniacze-na-nadgarstki", "n": "Ochraniacze na nadgarstki", "u": ""}, {"id": "ochraniacze-na-kostki", "n": "Ochraniacze na kostki", "u": ""}, {"id": "spodenki-do-biegania-krotkie", "n": "Spodenki do biegania krótkie", "u": ""}, {"id": "koszulka-techniczna-x2", "n": "Koszulka techniczna x2", "u": ""}, {"id": "czapka-ciepa", "n": "Czapka ciepła", "u": ""}, {"id": "opaska-na-gowe-czapka-z-daszkiem", "n": "Opaska na głowę / czapka z daszkiem", "u": ""}, {"id": "buff-komin-x2", "n": "Buff / komin x2", "u": ""}, {"id": "skarpety-biegowe-x2", "n": "Skarpety biegowe x2", "u": ""}, {"id": "bielizna-zapasowa", "n": "Bielizna zapasowa", "u": ""}, {"id": "ubranie-na-zmiane-po-wysiku", "n": "Ubranie na zmianę po wysiłku", "u": ""}, {"id": "stuptuty-getry", "n": "Stuptuty / getry", "u": ""}]], ["Obuwie", [{"id": "buty-trailowe", "n": "Buty trailowe", "u": ""}, {"id": "kroksy", "n": "Kroksy", "u": ""}, {"id": "suszarka-do-butow", "n": "Suszarka do butów", "u": ""}]], ["Plecaki i transport", [{"id": "plecak-biegowy-12-20-l-kamizelka", "n": "Plecak biegowy 12-20 l (kamizelka)", "u": ""}, {"id": "pokrowiec-przeciwdeszczowy-na-plecak", "n": "Pokrowiec przeciwdeszczowy na plecak", "u": ""}]], ["Bieganie", [{"id": "kije-biegowe-skadane", "n": "Kije biegowe składane", "u": ""}, {"id": "miekkie-flaski-bidony-x2", "n": "Miękkie flaski / bidony x2", "u": ""}, {"id": "zele-i-batony-energetyczne", "n": "Żele i batony energetyczne", "u": ""}, {"id": "krem-balsam-przeciw-otarciom", "n": "Krem / balsam przeciw otarciom", "u": ""}]], ["Wspinanie", [{"id": "rekawiczki-ferratowe", "n": "Rękawiczki ferratowe", "u": ""}]], ["Higiena i różne", [{"id": "recznik-szybkoschnacy", "n": "Ręcznik szybkoschnący", "u": ""}, {"id": "kosmetyczka-szczoteczka-pasta-zel-dezodo", "n": "Kosmetyczka: szczoteczka, pasta, żel, dezodorant", "u": ""}, {"id": "chusteczki-nawilzane", "n": "Chusteczki nawilżane", "u": ""}, {"id": "worki-na-mokre-i-brudne-rzeczy", "n": "Worki na mokre i brudne rzeczy", "u": ""}]]];
+let st = {};
+try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { st = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} }
+const CHECK = '<svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#12161C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function render(){
+  const m = document.getElementById("main"); m.innerHTML = "";
+  let total = 0, done = 0;
+  for (const [kat, items] of DATA) {
+    const h = document.createElement("h2"); h.textContent = kat; m.appendChild(h);
+    const ul = document.createElement("ul");
+    for (const it of items) {
+      total++;
+      const li = document.createElement("li"); li.dataset.id = it.id;
+      if (st[it.id]) { li.classList.add("on"); done++; }
+      li.innerHTML = '<div class="box">' + CHECK + '</div><div class="txt"><div class="n"></div>' + (it.u ? '<div class="u"></div>' : '') + '</div>';
+      li.querySelector(".n").textContent = it.n;
+      if (it.u) li.querySelector(".u").textContent = it.u;
+      li.onclick = () => { st[it.id] = !st[it.id]; if(!st[it.id]) delete st[it.id]; save(); render(); };
+      ul.appendChild(li);
+    }
+    m.appendChild(ul);
+  }
+  document.getElementById("done").textContent = done;
+  document.getElementById("total").textContent = total;
+  document.getElementById("prog").style.width = total ? (100*done/total)+"%" : "0";
+}
+document.getElementById("reset").onclick = () => { if (confirm("Wyczyścić wszystkie odhaczenia?")) { st = {}; save(); render(); } };
+document.getElementById("hide").onclick = (e) => { document.body.classList.toggle("hide"); e.target.textContent = document.body.classList.contains("hide") ? "Pokaż odhaczone" : "Ukryj odhaczone"; };
+// sprzątanie po starej PWA: wyrejestruj service workery i skasuj cache
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(()=>{});
+  if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(()=>{});
+}
+render();
+</script>
+</body>
+</html>
