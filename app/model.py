@@ -37,7 +37,7 @@ DOMYSLNE_NOCLEGI = ["Kwatera / pensjonat", "Camping", "Dziko (namiot)"]
 DOMYSLNE_PORY = ["Lato", "Zima"]
 # tag -> pory roku, w których jest dostępny; tag spoza słownika = wszystkie pory
 DOMYSLNE_TAGI_PORY = {
-    "Triathlon ultra": ["Lato"], "Wspinaczka latem": ["Lato"], "Ferraty": ["Lato"],
+    "Triathlon ultra": ["Lato"], "Wspinaczka latem": ["Lato"], "Ferraty": ["Lato"], "Morze": ["Lato"],
     "Wspinaczka zimą": ["Zima"], "Skitury": ["Zima"],
 }
 KATEGORIA_LEKI = "Leki"

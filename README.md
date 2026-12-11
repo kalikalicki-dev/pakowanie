@@ -79,7 +79,7 @@ Kolejność w oknie, z góry na dół:
 | **Sport** (tagi) | wiele (checkboxy, 2 kolumny) | DODAJĄ: pozycja wchodzi, gdy ma dowolny zaznaczony sport. Rower + Morze = sprzęt rowerowy ∪ „morski” |
 
 Sporty w bazie (12): Rower, Rower ultra, Bieganie, Bieganie ultra, Triathlon ultra (lato), Wspinaczka latem (lato),
-Wspinaczka zimą (zima), Ferraty (lato), Góry wysokie i lodowce, Skitury (zima), Pływanie, Morze. Sport bez dopisku jest
+Wspinaczka zimą (zima), Ferraty (lato), Góry wysokie i lodowce, Skitury (zima), Pływanie, Morze (lato). Sport bez dopisku jest
 dostępny w obu porach; pory sportu zmienia się w Grupy → Sporty. Dwie logiki pory roku, celowo obie:
 
 - **ten sam sport, inny sezon = ten sam zestaw plus dodatki** (bieganie: zimą dochodzą kurtka, rękawiczki, czapka,
@@ -139,7 +139,7 @@ noclegu”. Kraj (Polska/Zagranica) i pora roku (Lato/Zima) są stałe. Po zmian
  "noclegi": ["Kwatera / pensjonat","Camping","Dziko (namiot)"],
  "pory": ["Lato","Zima"],
  "tagi_pory": {"Triathlon ultra":["Lato"],"Wspinaczka latem":["Lato"],"Wspinaczka zimą":["Zima"],
-               "Ferraty":["Lato"],"Skitury":["Zima"]},
+               "Ferraty":["Lato"],"Morze":["Lato"],"Skitury":["Zima"]},
  "kategorie": ["Dokumenty i formalności", "..."],
  "pozycje": [{"id":"miniraczki-nakadki-na-buty","kategoria":"Obuwie","nazwa":"Miniraczki (nakładki na buty)","uwaga":"",
               "tagi":[2,3],"zawsze":false,"tylko_zagranica":false,"noclegi":[],"tylko_pora":"Zima"},
