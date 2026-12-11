@@ -5,393 +5,233 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#12161C">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pakowanie">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Pakowanie</title>
 <style>
-:root{
-  --bg:#12161C; --panel:#1A2029; --panel2:#222A35; --line:#2E3844;
-  --txt:#E8EDF2; --dim:#8A97A6; --acc:#EF7C00; --ok:#3FA45B; --warn:#C25B4A;
-}
+:root{--bg:#12161C;--panel:#1A2029;--panel2:#222A35;--line:#2E3844;--txt:#E8EDF2;--dim:#8A97A6;--acc:#EF7C00;--ok:#3FA45B;--warn:#C25B4A}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{
-  background:var(--bg); color:var(--txt);
-  font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
-  font-variant-numeric:tabular-nums;
-  padding-bottom:env(safe-area-inset-bottom);
-  overscroll-behavior-y:contain;
-}
-header{
-  position:sticky; top:0; z-index:10; background:rgba(18,22,28,.94);
-  backdrop-filter:blur(12px); border-bottom:1px solid var(--line);
-  padding:calc(env(safe-area-inset-top) + 10px) 0 0;
-}
-body.edit header{border-bottom-color:var(--acc)}
-.bar{display:flex;align-items:baseline;gap:10px;padding:0 14px 8px}
-.bar h1{margin:0;font-size:19px;font-weight:650;letter-spacing:-.01em}
-body.edit .bar h1::after{content:" — edycja";color:var(--acc);font-weight:550}
-.bar .cnt{margin-left:auto;font-size:14px;color:var(--dim)}
+body{background:var(--bg);color:var(--txt);font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;padding-bottom:env(safe-area-inset-bottom);overscroll-behavior-y:contain}
+header{position:sticky;top:0;z-index:10;background:rgba(18,22,28,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 10px) 0 0}
+.bar{display:flex;align-items:center;gap:10px;padding:0 14px 8px}
+.bar h1{margin:0;font-size:19px;font-weight:650;letter-spacing:-.01em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .cnt{font-size:14px;color:var(--dim);white-space:nowrap}
 .bar .cnt b{color:var(--acc);font-weight:650}
+.bar .ico{border:0;background:none;color:var(--dim);font-size:20px;padding:4px 6px;flex:0 0 auto}
+.sub{padding:0 14px 8px;font-size:13px;color:var(--dim)}
+.sub span{display:inline-block;margin-right:10px}
 .prog{height:3px;background:var(--panel2)}
 .prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .25s}
-.row{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;scrollbar-width:none}
-.row::-webkit-scrollbar{display:none}
-.row+.row{padding-top:0}
-.chip{
-  flex:0 0 auto;padding:8px 13px;border-radius:9px;border:1px solid var(--line);
-  background:var(--panel);color:var(--dim);font-size:14px;font-weight:550;white-space:nowrap;
-  font-family:inherit;
-}
-.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#12161C}
-.chip.alt[aria-pressed="true"]{background:var(--panel2);border-color:var(--acc);color:var(--acc)}
 main{padding:6px 0 100px}
-h2{
-  margin:0;padding:20px 14px 6px;font-size:12.5px;font-weight:700;letter-spacing:.07em;
-  color:var(--dim);text-transform:uppercase;
-}
+h2{margin:0;padding:20px 14px 8px;font-size:12.5px;font-weight:700;letter-spacing:.07em;color:var(--dim);text-transform:uppercase}
+/* wybór */
+.seg{display:flex;margin:0 14px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;padding:11px 8px;border:0;background:var(--panel);color:var(--dim);font:inherit;font-size:15px;font-weight:550}
+.seg button.on{background:var(--acc);color:#12161C}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px}
+.chip{padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font:inherit;font-size:14.5px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#12161C;font-weight:600}
+.chip:disabled{opacity:.32;text-decoration:line-through}
+.info{padding:16px 14px 0;font-size:14px;color:var(--dim)}
+.info b{color:var(--acc)}
+.info.err{color:var(--warn)}
+/* lista */
 ul{list-style:none;margin:0;padding:0}
-li{
-  display:flex;align-items:flex-start;gap:12px;padding:13px 14px;
-  border-bottom:1px solid var(--line);cursor:pointer;
-}
+li{display:flex;align-items:flex-start;gap:12px;padding:13px 14px;border-bottom:1px solid var(--line);cursor:pointer}
 li:active{background:var(--panel)}
-.box{
-  flex:0 0 auto;width:26px;height:26px;margin-top:1px;border-radius:7px;
-  border:2px solid var(--line);position:relative;
-}
+.box{flex:0 0 22px;height:22px;margin-top:1px;border-radius:6px;border:1.5px solid var(--dim);display:flex;align-items:center;justify-content:center}
+.box svg{width:14px;height:14px;display:none}
 li.on .box{background:var(--ok);border-color:var(--ok)}
-li.on .box::after{
-  content:"";position:absolute;left:8px;top:3px;width:6px;height:12px;
-  border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);
-}
-body.edit .box{border-radius:50%;border-style:dashed}
-body.edit li.on .box{background:none;border-color:var(--line)}
-body.edit li.on .box::after{display:none}
-body.edit li::after{content:"›";color:var(--acc);font-size:22px;line-height:1;margin-top:2px}
-.nm{flex:1;min-width:0}
-li.on .nm{color:var(--dim);text-decoration:line-through;text-decoration-color:var(--line)}
-body.edit li.on .nm{color:var(--txt);text-decoration:none}
-.uw{display:block;font-size:13px;color:var(--dim);margin-top:2px}
-li.on .uw{opacity:.5}
-.tag{font-size:11px;font-weight:700;color:var(--acc);border:1px solid var(--acc);
-  border-radius:4px;padding:0 4px;margin-left:6px;vertical-align:1px}
-.hid{opacity:.4}
-footer{
-  position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 14px;
-  padding-bottom:calc(env(safe-area-inset-bottom) + 10px);
-  background:rgba(18,22,28,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);
-}
-button.act{
-  flex:1;padding:13px 6px;border-radius:11px;border:1px solid var(--line);
-  background:var(--panel);color:var(--txt);font-size:15px;font-weight:600;font-family:inherit;
-}
-button.act.pri{background:var(--acc);border-color:var(--acc);color:#12161C}
-.empty{padding:40px 14px;color:var(--dim);text-align:center}
-dialog{
-  border:none;border-radius:16px;background:var(--panel);color:var(--txt);
-  padding:0;width:min(94vw,460px);max-height:86vh;
-}
-dialog::backdrop{background:rgba(0,0,0,.6)}
-.dlg{padding:16px}
-.dlg h3{margin:0 0 12px;font-size:17px;font-weight:650}
-label.f{display:block;font-size:12.5px;font-weight:700;color:var(--dim);
-  letter-spacing:.05em;margin:14px 0 5px}
-input[type=text],textarea{
-  width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);
-  background:var(--bg);color:var(--txt);font:15px/1.3 inherit;font-family:inherit;
-}
-textarea{min-height:110px;resize:vertical}
-.marks{display:flex;flex-wrap:wrap;gap:6px}
-.mk{padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);
-  color:var(--dim);font-size:13px;font-weight:600;font-family:inherit}
-.mk[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#12161C}
-.dbtn{display:flex;gap:8px;margin-top:18px}
-.dbtn button{flex:1;padding:12px;border-radius:10px;border:1px solid var(--line);
-  background:var(--panel2);color:var(--txt);font-size:15px;font-weight:600;font-family:inherit}
-.dbtn button.pri{background:var(--acc);border-color:var(--acc);color:#12161C}
-.dbtn button.dan{color:var(--warn);border-color:var(--warn);background:none}
-.hint{font-size:13px;color:var(--dim);margin:10px 0 0;line-height:1.4}
-.mlist button{display:block;width:100%;text-align:left;margin-top:8px;padding:13px;
-  border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);
-  font-size:15px;font-weight:600;font-family:inherit}
-.mlist button small{display:block;font-weight:400;color:var(--dim);font-size:12.5px;margin-top:2px}
+li.on .box svg{display:block}
+.txt{flex:1;min-width:0}
+.n{font-weight:500}
+.u{font-size:13.5px;color:var(--dim);margin-top:2px}
+li.on .n{color:var(--dim);text-decoration:line-through}
+body.hide li.on{display:none}
+footer{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 14px calc(env(safe-area-inset-bottom) + 10px);background:rgba(18,22,28,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+footer button{flex:1;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font:inherit;font-size:15px;font-weight:550}
+footer button.acc{background:var(--acc);border-color:var(--acc);color:#12161C;font-weight:650}
+footer button.out{border-color:var(--acc);color:var(--acc)}
+.ver{padding:16px 14px;font-size:12px;color:var(--dim);text-align:center}
+.hidden{display:none !important}
 </style>
 </head>
 <body>
+<!-- ekran 1: wybór -->
+<div id="ekran-wybor">
 <header>
-  <div class="bar"><h1>Pakowanie</h1><span class="cnt"><b id="done">0</b>/<span id="tot">0</span></span></div>
-  <div class="prog"><i id="pi"></i></div>
-  <div class="row" id="rSport"></div>
-  <div class="row" id="rKraj"></div>
-  <div class="row" id="rNocleg"></div>
+  <div class="bar"><h1>Pakowanie</h1><button class="ico" id="odswiez" title="Pobierz bazę z GitHuba">⟳</button></div>
+  <div class="sub" id="baza-info">…</div>
 </header>
-<main id="list"></main>
+<main>
+  <h2>Kraj</h2><div class="seg" id="kraj"></div>
+  <h2>Noclegi</h2><div class="chips" id="noclegi"></div>
+  <h2>Pora roku</h2><div class="seg" id="pora"></div>
+  <h2>Sport</h2><div class="chips" id="tagi"></div>
+  <div class="info" id="podsumowanie"></div>
+</main>
 <footer>
-  <button class="act" id="bEdit">Edytuj</button>
-  <button class="act" id="bAdd">Dodaj</button>
-  <button class="act" id="bMenu">Dane</button>
-  <button class="act pri" id="bReset">Odznacz</button>
+  <button id="zeruj">Odznacz sporty</button>
+  <button id="pokaz" class="acc">Pokaż listę</button>
 </footer>
+</div>
 
-<dialog id="dEdit"><div class="dlg">
-  <h3 id="eTitle">Pozycja</h3>
-  <label class="f" for="eName">Nazwa</label>
-  <input type="text" id="eName" autocapitalize="sentences">
-  <label class="f" for="eUw">Uwaga</label>
-  <input type="text" id="eUw" autocapitalize="sentences">
-  <label class="f">Sporty</label><div class="marks" id="eS"></div>
-  <label class="f">Wyjazd</label><div class="marks" id="eZ"></div>
-  <label class="f">Nocleg <span style="font-weight:400;text-transform:none;letter-spacing:0">— nic nie wybrane = zawsze</span></label>
-  <div class="marks" id="eG"></div>
-  <div class="dbtn">
-    <button id="eCancel">Anuluj</button>
-    <button class="dan" id="eHide">Ukryj</button>
-    <button class="pri" id="eSave">Zapisz</button>
-  </div>
-</div></dialog>
-
-<dialog id="dMenu"><div class="dlg">
-  <h3>Dane</h3>
-  <div class="mlist">
-    <button id="mHtml">Nowa wersja index.html<small>gotowy plik do wgrania na GitHub — zmiany na stałe</small></button>
-    <button id="mJson">Backup JSON<small>eksport zmian: mail, Dropbox, Pliki</small></button>
-    <button id="mImp">Wczytaj backup JSON<small>z pliku</small></button>
-    <button id="mClear">Wyczyść lokalne zmiany<small>dopiero po wgraniu nowego index.html</small></button>
-    <button id="mHidden">Pokaż ukryte pozycje<small id="mHidCnt"></small></button>
-  </div>
-  <p class="hint" id="mInfo"></p>
-  <div class="dbtn"><button class="pri" id="mClose">Zamknij</button></div>
-</div></dialog>
-
-<dialog id="dImp"><div class="dlg">
-  <h3>Wczytaj backup</h3>
-  <input type="file" id="iFile" accept=".json,application/json">
-  <p class="hint">Albo wklej treść pliku poniżej.</p>
-  <textarea id="iTxt" placeholder='{"ov":...,"custom":...}'></textarea>
-  <div class="dbtn"><button id="iCancel">Anuluj</button><button class="pri" id="iOk">Wczytaj</button></div>
-</div></dialog>
+<!-- ekran 2: lista -->
+<div id="ekran-lista" class="hidden">
+<header>
+  <div class="bar"><button class="ico" id="wroc">‹</button><h1 id="tytul"></h1><div class="cnt"><b id="done">0</b> / <span id="total">0</span></div></div>
+  <div class="sub" id="parametry"></div>
+  <div class="prog"><i id="prog"></i></div>
+</header>
+<main id="main"></main>
+<footer>
+  <button id="hide">Ukryj odhaczone</button>
+  <button id="reset" class="out">Wyczyść</button>
+</footer>
+<div class="ver" id="stopka"></div>
+</div>
 
 <script>
-const BASE = /*DATA_START*/{"sports": ["1. Bieganie w górach", "2. Rower", "3. Narty (skitury)", "4. Basen / open water", "5. Wspinanie latem", "6. Wspinanie zimą", "7. Zawody rowerowe (Poland Bike)", "8. Zawody ultra - bieganie", "9. Zawody ultra - rower", "10. Zawody ultra - triathlon", "11. Multisport z rodziną"], "items": [{"id": "dowod-osobisty-paszport", "k": "Dokumenty i formalności", "n": "Dowód osobisty / paszport", "u": "w PL wystarczy mObywatel", "s": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "z": 1, "g": []}, {"id": "prawo-jazdy", "k": "Dokumenty i formalności", "n": "Prawo jazdy", "u": "w PL wystarczy mObywatel", "s": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "z": 1, "g": []}, {"id": "dowod-rejestracyjny-polisa-oc", "k": "Dokumenty i formalności", "n": "Dowód rejestracyjny + polisa OC", "u": "w PL wystarczy mObywatel", "s": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "z": 1, "g": []}, {"id": "karta-ekuz", "k": "Dokumenty i formalności", "n": "Karta EKUZ", "u": "", "s": [0, 1, 2, 4, 5, 7, 8, 9, 10], "z": 1, "g": []}, {"id": "alpenverein-ubezpieczenie-z-ratownictwem", "k": "Dokumenty i formalności", "n": "Alpenverein / ubezpieczenie z ratownictwem górskim", "u": "sprawdzić datę ważności", "s": [0, 2, 4, 5, 7, 10], "z": 1, "g": []}, {"id": "karta-patnicza-eur", "k": "Dokumenty i formalności", "n": "Karta płatnicza EUR", "u": "reszta kart w telefonie", "s": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "z": 1, "g": []}, {"id": "gotowka-pln-za-granica-eur", "k": "Dokumenty i formalności", "n": "Gotówka (PLN, za granicą EUR)", "u": "schroniska często bez terminala", "s": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "winieta-opaty-drogowe-sk-at-si", "k": "Dokumenty i formalności", "n": "Winieta / opłaty drogowe (SK, AT, SI)", "u": "", "s": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "z": 1, "g": []}, {"id": "potwierdzenie-zapisow-numer-startowy", "k": "Dokumenty i formalności", "n": "Potwierdzenie zapisów / numer startowy", "u": "", "s": [6, 7, 8, 9], "z": 0, "g": []}, {"id": "telefon-wodoodporne-etui", "k": "Elektronika", "n": "Telefon + wodoodporne etui", "u": "", "s": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "powerbank-10-20-ah", "k": "Elektronika", "n": "Powerbank 10-20 Ah", "u": "", "s": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "adowarka-usb-wieloportowa-kable-usb-c-i-", "k": "Elektronika", "n": "Ładowarka USB wieloportowa + kable USB-C i micro", "u": "", "s": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "zegarek-sportowy-gps-adowarka", "k": "Elektronika", "n": "Zegarek sportowy GPS + ładowarka", "u": "", "s": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "czoowka-gowna", "k": "Elektronika", "n": "Czołówka (główna)", "u": "", "s": [0, 2, 4, 5, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "czoowka-zapasowa-maa-latarka", "k": "Elektronika", "n": "Czołówka zapasowa / mała latarka", "u": "", "s": [0, 2, 4, 5, 7, 8, 9], "z": 0, "g": []}, {"id": "baterie-litowe-aa-aaa-3-komplety", "k": "Elektronika", "n": "Baterie litowe AA/AAA - 3 komplety", "u": "litowe: mróz i waga", "s": [0, 2, 4, 5, 7, 8, 9], "z": 0, "g": []}, {"id": "suchawki", "k": "Elektronika", "n": "Słuchawki", "u": "", "s": [0, 1, 2, 6, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "odtwarzacz-wodoodporny-przewodnictwo-kos", "k": "Elektronika", "n": "Odtwarzacz wodoodporny (przewodnictwo kostne)", "u": "", "s": [3], "z": 0, "g": []}, {"id": "kamera-dji-osmo-360", "k": "Elektronika", "n": "Kamera DJI Osmo 360", "u": "", "s": [0, 1, 2, 4, 5, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "kamera-dji-osmo-action-5", "k": "Elektronika", "n": "Kamera DJI Osmo Action 5", "u": "", "s": [0, 1, 2, 4, 5, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "do-kamer-akumulatory-selfie-stick-dugi-i", "k": "Elektronika", "n": "Do kamer: akumulatory + selfie stick długi i krótki + mocowanie na kask", "u": "", "s": [0, 1, 2, 4, 5, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "dron-akumulatory-kontroler", "k": "Elektronika", "n": "Dron + akumulatory + kontroler", "u": "sprawdzić strefy lotów", "s": [0, 2, 4, 5, 10], "z": 0, "g": []}, {"id": "radia-pmr-adowarki", "k": "Elektronika", "n": "Radia PMR + ładowarki", "u": "", "s": [2, 4, 5], "z": 0, "g": []}, {"id": "mapy-offline-pobrane-na-telefon-i-zegare", "k": "Elektronika", "n": "Mapy offline pobrane na telefon i zegarek", "u": "przed wyjazdem, nie na miejscu", "s": [0, 1, 2, 4, 5, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "apteczka-opatrunki-jaowe-plastry", "k": "Bezpieczeństwo i apteczka", "n": "Apteczka: opatrunki jałowe, plastry", "u": "", "s": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "bandaz-elastyczny", "k": "Bezpieczeństwo i apteczka", "n": "Bandaż elastyczny", "u": "", "s": [6, 7, 8, 9], "z": 0, "g": []}, {"id": "folia-nrc-140x200-cm", "k": "Bezpieczeństwo i apteczka", "n": "Folia NRC 140x200 cm", "u": "", "s": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "gwizdek", "k": "Bezpieczeństwo i apteczka", "n": "Gwizdek", "u": "", "s": [0, 2, 4, 5, 6, 7, 8, 9], "z": 0, "g": []}, {"id": "krem-z-filtrem-spf-50-sztyft-na-usta", "k": "Bezpieczeństwo i apteczka", "n": "Krem z filtrem SPF 50 + sztyft na usta", "u": "kat. lodowiec/śnieg", "s": [2, 3, 5, 10], "z": 0, "g": []}, {"id": "srodek-na-kleszcze-i-owady", "k": "Bezpieczeństwo i apteczka", "n": "Środek na kleszcze i owady", "u": "", "s": [4, 10], "z": 0, "g": []}, {"id": "elektrolity-tabletki-musujace", "k": "Bezpieczeństwo i apteczka", "n": "Elektrolity / tabletki musujące", "u": "", "s": [0, 1, 5, 6, 7, 8, 9], "z": 0, "g": []}, {"id": "noz-multitool", "k": "Bezpieczeństwo i apteczka", "n": "Nóż / multitool", "u": "", "s": [0, 1, 2, 4, 5, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "zapalniczka-zapaki-wodoodporne", "k": "Bezpieczeństwo i apteczka", "n": "Zapalniczka + zapałki wodoodporne", "u": "", "s": [2, 4, 5], "z": 0, "g": []}, {"id": "abc-lawinowe-detektor-sonda-opata", "k": "Bezpieczeństwo i apteczka", "n": "ABC lawinowe: detektor + sonda + łopata", "u": "sprawdzić baterie detektora", "s": [2, 5], "z": 0, "g": []}, {"id": "plecak-lawinowy-airbag-elektryczny", "k": "Bezpieczeństwo i apteczka", "n": "Plecak lawinowy airbag (elektryczny)", "u": "naładować przed wyjazdem", "s": [2, 5], "z": 0, "g": []}, {"id": "kask-wspinaczkowy", "k": "Bezpieczeństwo i apteczka", "n": "Kask wspinaczkowy", "u": "", "s": [4, 5], "z": 0, "g": []}, {"id": "kask-rowerowy", "k": "Bezpieczeństwo i apteczka", "n": "Kask rowerowy", "u": "", "s": [1, 6, 8, 9, 10], "z": 0, "g": []}, {"id": "kask-full-face", "k": "Bezpieczeństwo i apteczka", "n": "Kask full face", "u": "", "s": [0, 2, 7], "z": 0, "g": []}, {"id": "okulary-przeciwsoneczne-kat-3-4", "k": "Bezpieczeństwo i apteczka", "n": "Okulary przeciwsłoneczne kat. 3-4", "u": "kat. 4 na lodowiec", "s": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "gogle-zapasowa-szyba", "k": "Bezpieczeństwo i apteczka", "n": "Gogle + zapasowa szyba", "u": "", "s": [2, 5], "z": 0, "g": []}, {"id": "zapasowe-okulary-soczewki", "k": "Bezpieczeństwo i apteczka", "n": "Zapasowe okulary / soczewki", "u": "", "s": [0, 2, 4, 5, 7, 8, 9], "z": 0, "g": []}, {"id": "bielizna-termoaktywna-gora", "k": "Odzież", "n": "Bielizna termoaktywna - góra", "u": "", "s": [0, 2, 4, 5, 7, 10], "z": 0, "g": []}, {"id": "kalesony-legginsy-termo", "k": "Odzież", "n": "Kalesony / legginsy termo", "u": "", "s": [2, 5], "z": 0, "g": []}, {"id": "polar-midlayer", "k": "Odzież", "n": "Polar / midlayer", "u": "", "s": [0, 2, 4, 5, 7, 10], "z": 0, "g": []}, {"id": "softshell", "k": "Odzież", "n": "Softshell", "u": "", "s": [0, 1, 2, 4, 5, 10], "z": 0, "g": []}, {"id": "kurtka-hardshell-gore-tex", "k": "Odzież", "n": "Kurtka hardshell Gore-Tex", "u": "", "s": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "kurtka-puchowa-primaloft", "k": "Odzież", "n": "Kurtka puchowa / primaloft", "u": "", "s": [2, 4, 5], "z": 0, "g": []}, {"id": "spodnie-narciarskie-skiturowe", "k": "Odzież", "n": "Spodnie narciarskie (skiturowe)", "u": "mają zintegrowane stuptuty", "s": [2, 5], "z": 0, "g": []}, {"id": "szelki-do-spodni", "k": "Odzież", "n": "Szelki do spodni", "u": "", "s": [2, 5], "z": 0, "g": []}, {"id": "spodnie-hardshell", "k": "Odzież", "n": "Spodnie hardshell", "u": "", "s": [4, 5], "z": 0, "g": []}, {"id": "spodnie-trekkingowe-softshell", "k": "Odzież", "n": "Spodnie trekkingowe / softshell", "u": "", "s": [4, 5, 10], "z": 0, "g": []}, {"id": "spodnie-do-biegania-dugie", "k": "Odzież", "n": "Spodnie do biegania długie", "u": "", "s": [0, 7, 10], "z": 0, "g": []}, {"id": "spodnie-do-biegania-z-ochraniaczami", "k": "Odzież", "n": "Spodnie do biegania z ochraniaczami", "u": "", "s": [0, 7], "z": 0, "g": []}, {"id": "ochraniacze-na-nadgarstki", "k": "Odzież", "n": "Ochraniacze na nadgarstki", "u": "", "s": [0, 7], "z": 0, "g": []}, {"id": "ochraniacze-na-kostki", "k": "Odzież", "n": "Ochraniacze na kostki", "u": "", "s": [0, 7], "z": 0, "g": []}, {"id": "spodenki-do-biegania-krotkie", "k": "Odzież", "n": "Spodenki do biegania krótkie", "u": "", "s": [0, 7, 10], "z": 0, "g": []}, {"id": "koszulka-techniczna-x2", "k": "Odzież", "n": "Koszulka techniczna x2", "u": "", "s": [0, 2, 4, 5, 7, 10], "z": 0, "g": []}, {"id": "spodenki-rowerowe-z-wkadka", "k": "Odzież", "n": "Spodenki rowerowe z wkładką", "u": "", "s": [1, 6, 8, 9, 10], "z": 0, "g": []}, {"id": "koszulka-rowerowa", "k": "Odzież", "n": "Koszulka rowerowa", "u": "", "s": [1, 6, 8, 9], "z": 0, "g": []}, {"id": "bluza-kurtka-rowerowa", "k": "Odzież", "n": "Bluza / kurtka rowerowa", "u": "", "s": [1, 6, 8, 9], "z": 0, "g": []}, {"id": "rekawki-i-nogawki", "k": "Odzież", "n": "Rękawki i nogawki", "u": "", "s": [1, 6, 8, 9], "z": 0, "g": []}, {"id": "kamizelka-odblaskowa", "k": "Odzież", "n": "Kamizelka odblaskowa", "u": "", "s": [1, 8, 10], "z": 0, "g": []}, {"id": "rekawiczki-rowerowe", "k": "Odzież", "n": "Rękawiczki rowerowe", "u": "", "s": [1, 6, 8, 9, 10], "z": 0, "g": []}, {"id": "rekawice-zimowe-cienkie-pod-spod", "k": "Odzież", "n": "Rękawice zimowe + cienkie pod spód", "u": "", "s": [2, 4, 5], "z": 0, "g": []}, {"id": "czapka-ciepa", "k": "Odzież", "n": "Czapka ciepła", "u": "", "s": [0, 2, 4, 5, 7, 10], "z": 0, "g": []}, {"id": "opaska-na-gowe-czapka-z-daszkiem", "k": "Odzież", "n": "Opaska na głowę / czapka z daszkiem", "u": "", "s": [0, 1, 2, 6, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "buff-komin-x2", "k": "Odzież", "n": "Buff / komin x2", "u": "", "s": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "skarpety-biegowe-x2", "k": "Odzież", "n": "Skarpety biegowe x2", "u": "", "s": [0, 7, 9], "z": 0, "g": []}, {"id": "skarpety-rowerowe-x2", "k": "Odzież", "n": "Skarpety rowerowe x2", "u": "", "s": [1, 6, 8, 9], "z": 0, "g": []}, {"id": "skarpety-narciarskie-x2", "k": "Odzież", "n": "Skarpety narciarskie x2", "u": "", "s": [2], "z": 0, "g": []}, {"id": "skarpetki-ogrzewane-na-baterie", "k": "Odzież", "n": "Skarpetki ogrzewane na baterię", "u": "naładować", "s": [2, 5], "z": 0, "g": []}, {"id": "skarpety-trekkingowe-weniane-x2", "k": "Odzież", "n": "Skarpety trekkingowe wełniane x2", "u": "", "s": [4, 5, 10], "z": 0, "g": []}, {"id": "bielizna-zapasowa", "k": "Odzież", "n": "Bielizna zapasowa", "u": "", "s": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "ubranie-na-zmiane-po-wysiku", "k": "Odzież", "n": "Ubranie na zmianę po wysiłku", "u": "", "s": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "stuptuty-getry", "k": "Odzież", "n": "Stuptuty / getry", "u": "", "s": [0, 5, 7], "z": 0, "g": []}, {"id": "buty-trailowe", "k": "Obuwie", "n": "Buty trailowe", "u": "", "s": [0, 7, 9, 10], "z": 0, "g": []}, {"id": "buty-rowerowe-spd", "k": "Obuwie", "n": "Buty rowerowe SPD", "u": "", "s": [1, 6, 8, 9], "z": 0, "g": []}, {"id": "buty-skiturowe", "k": "Obuwie", "n": "Buty skiturowe", "u": "", "s": [2], "z": 0, "g": []}, {"id": "buty-wysokogorskie-pod-raki-automat", "k": "Obuwie", "n": "Buty wysokogórskie pod raki automat", "u": "", "s": [5], "z": 0, "g": []}, {"id": "buty-wspinaczkowe", "k": "Obuwie", "n": "Buty wspinaczkowe", "u": "", "s": [4], "z": 0, "g": []}, {"id": "kroksy", "k": "Obuwie", "n": "Kroksy", "u": "", "s": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "suszarka-do-butow", "k": "Obuwie", "n": "Suszarka do butów", "u": "", "s": [0, 2, 4, 5, 10], "z": 0, "g": [0, 1]}, {"id": "plecak-biegowy-12-20-l-kamizelka", "k": "Plecaki i transport", "n": "Plecak biegowy 12-20 l (kamizelka)", "u": "", "s": [0, 7, 8, 9], "z": 0, "g": []}, {"id": "plecak-mammut-45-l", "k": "Plecaki i transport", "n": "Plecak Mammut 45 l", "u": "", "s": [4, 5], "z": 0, "g": []}, {"id": "lekki-plecak-wspinaczkowy-letni", "k": "Plecaki i transport", "n": "Lekki plecak wspinaczkowy (letni)", "u": "", "s": [4], "z": 0, "g": []}, {"id": "sakwy-torby-bikepacking", "k": "Plecaki i transport", "n": "Sakwy / torby bikepacking", "u": "", "s": [8], "z": 0, "g": []}, {"id": "worki-wodoszczelne-dry-bag", "k": "Plecaki i transport", "n": "Worki wodoszczelne (dry bag)", "u": "", "s": [3, 4, 5, 10], "z": 0, "g": []}, {"id": "pokrowiec-przeciwdeszczowy-na-plecak", "k": "Plecaki i transport", "n": "Pokrowiec przeciwdeszczowy na plecak", "u": "", "s": [0, 4, 5, 7, 10], "z": 0, "g": []}, {"id": "torba-na-basen", "k": "Plecaki i transport", "n": "Torba na basen", "u": "", "s": [3], "z": 0, "g": []}, {"id": "uchwyt-pokrowiec-na-telefon-do-roweru", "k": "Plecaki i transport", "n": "Uchwyt / pokrowiec na telefon do roweru", "u": "", "s": [1, 6, 8, 9], "z": 0, "g": []}, {"id": "kije-biegowe-skadane", "k": "Bieganie", "n": "Kije biegowe składane", "u": "", "s": [0, 7], "z": 0, "g": []}, {"id": "miekkie-flaski-bidony-x2", "k": "Bieganie", "n": "Miękkie flaski / bidony x2", "u": "", "s": [0, 7, 9], "z": 0, "g": []}, {"id": "pas-biegowy", "k": "Bieganie", "n": "Pas biegowy", "u": "", "s": [7, 9], "z": 0, "g": []}, {"id": "zele-i-batony-energetyczne", "k": "Bieganie", "n": "Żele i batony energetyczne", "u": "", "s": [0, 1, 5, 6, 7, 8, 9], "z": 0, "g": []}, {"id": "krem-balsam-przeciw-otarciom", "k": "Bieganie", "n": "Krem / balsam przeciw otarciom", "u": "", "s": [0, 1, 6, 7, 8, 9], "z": 0, "g": []}, {"id": "rower-przeglad-przed-wyjazdem", "k": "Rower", "n": "Rower - przegląd przed wyjazdem", "u": "hamulce, przerzutki, momenty", "s": [1, 6, 8, 9, 10], "z": 0, "g": []}, {"id": "bidony-x2-koszyki", "k": "Rower", "n": "Bidony x2 + koszyki", "u": "", "s": [1, 6, 8, 9, 10], "z": 0, "g": []}, {"id": "licznik-uchwyt-adowarka", "k": "Rower", "n": "Licznik + uchwyt + ładowarka", "u": "", "s": [1, 6, 8, 9], "z": 0, "g": []}, {"id": "swiata-przod-i-ty-adowarka", "k": "Rower", "n": "Światła przód i tył + ładowarka", "u": "", "s": [1, 8, 10], "z": 0, "g": []}, {"id": "zapiecie-do-roweru", "k": "Rower", "n": "Zapięcie do roweru", "u": "", "s": [1, 10], "z": 0, "g": []}, {"id": "pompka-podogowa-duza", "k": "Rower", "n": "Pompka podłogowa (duża)", "u": "zostaje w aucie", "s": [1, 6, 8, 9], "z": 0, "g": []}, {"id": "pompka-maa-co2-naboje", "k": "Rower", "n": "Pompka mała / CO2 + naboje", "u": "", "s": [1, 6, 8, 9, 10], "z": 0, "g": []}, {"id": "detki-nowe-x2", "k": "Rower", "n": "Dętki nowe x2", "u": "", "s": [1, 6, 8, 9, 10], "z": 0, "g": []}, {"id": "stare-detki-na-atki-i-podkadki", "k": "Rower", "n": "Stare dętki (na łatki i podkładki)", "u": "", "s": [1, 6, 8, 9], "z": 0, "g": []}, {"id": "yzki-do-opon", "k": "Rower", "n": "Łyżki do opon", "u": "", "s": [1, 6, 8, 9, 10], "z": 0, "g": []}, {"id": "zestaw-atek-knoty-tubeless", "k": "Rower", "n": "Zestaw łatek / knoty tubeless", "u": "", "s": [1, 6, 8, 9], "z": 0, "g": []}, {"id": "opona-zapasowa", "k": "Rower", "n": "Opona zapasowa", "u": "tylko z supportem", "s": [9], "z": 0, "g": []}, {"id": "klucze-imbusowe-multitool-rowerowy", "k": "Rower", "n": "Klucze imbusowe / multitool rowerowy", "u": "", "s": [1, 6, 8, 9, 10], "z": 0, "g": []}, {"id": "kombinerki-trytytki", "k": "Rower", "n": "Kombinerki + trytytki", "u": "", "s": [1, 6, 8, 9], "z": 0, "g": []}, {"id": "smar-do-ancucha-szmata", "k": "Rower", "n": "Smar do łańcucha + szmata", "u": "", "s": [1, 6, 8, 9], "z": 0, "g": []}, {"id": "numer-startowy-mocowania-opaski-agrafki", "k": "Rower", "n": "Numer startowy + mocowania (opaski, agrafki)", "u": "", "s": [6, 7, 8, 9], "z": 0, "g": []}, {"id": "narty-wiazania", "k": "Narty i lód", "n": "Narty + wiązania", "u": "", "s": [2], "z": 0, "g": []}, {"id": "foki-zapasowy-klej", "k": "Narty i lód", "n": "Foki + zapasowy klej", "u": "", "s": [2], "z": 0, "g": []}, {"id": "kije-z-duzymi-talerzykami", "k": "Narty i lód", "n": "Kije z dużymi talerzykami", "u": "", "s": [2], "z": 0, "g": []}, {"id": "harszle", "k": "Narty i lód", "n": "Harszle", "u": "", "s": [2], "z": 0, "g": []}, {"id": "raki", "k": "Narty i lód", "n": "Raki", "u": "dopasować do butów PRZED wyjazdem", "s": [2, 5], "z": 0, "g": []}, {"id": "czekan", "k": "Narty i lód", "n": "Czekan", "u": "", "s": [2, 5], "z": 0, "g": []}, {"id": "dziaby-narzedzia-lodowe", "k": "Narty i lód", "n": "Dziaby (narzędzia lodowe)", "u": "", "s": [5], "z": 0, "g": []}, {"id": "sruby-lodowe", "k": "Narty i lód", "n": "Śruby lodowe", "u": "", "s": [5], "z": 0, "g": []}, {"id": "wosk", "k": "Narty i lód", "n": "Wosk", "u": "", "s": [2], "z": 0, "g": []}, {"id": "zestaw-naprawczy-sruby-imbusy-opaski-dru", "k": "Narty i lód", "n": "Zestaw naprawczy: śruby, imbusy, opaski, drut", "u": "", "s": [2], "z": 0, "g": []}, {"id": "kapielowki", "k": "Pływanie", "n": "Kąpielówki", "u": "", "s": [3, 9], "z": 0, "g": []}, {"id": "czepek", "k": "Pływanie", "n": "Czepek", "u": "", "s": [3, 9], "z": 0, "g": []}, {"id": "okulary-basenowe-zapasowe", "k": "Pływanie", "n": "Okulary basenowe + zapasowe", "u": "", "s": [3], "z": 0, "g": []}, {"id": "okulary-open-water-szerokie-pole-lustrza", "k": "Pływanie", "n": "Okulary open water (szerokie pole, lustrzanki)", "u": "", "s": [3, 9], "z": 0, "g": []}, {"id": "pianka-do-pywania", "k": "Pływanie", "n": "Pianka do pływania", "u": "", "s": [3, 9], "z": 0, "g": []}, {"id": "wazelina-lubrykant-pod-pianke", "k": "Pływanie", "n": "Wazelina / lubrykant pod piankę", "u": "kark i pachy", "s": [3, 9], "z": 0, "g": []}, {"id": "bojka-asekuracyjna-z-sucha-kieszenia", "k": "Pływanie", "n": "Bojka asekuracyjna z suchą kieszenią", "u": "", "s": [3], "z": 0, "g": []}, {"id": "petwy", "k": "Pływanie", "n": "Płetwy", "u": "", "s": [3], "z": 0, "g": []}, {"id": "apki-paddles", "k": "Pływanie", "n": "Łapki (paddles)", "u": "", "s": [3], "z": 0, "g": []}, {"id": "rurka-czoowa", "k": "Pływanie", "n": "Rurka czołowa", "u": "", "s": [3], "z": 0, "g": []}, {"id": "deska-pull-buoy", "k": "Pływanie", "n": "Deska + pull buoy", "u": "", "s": [3], "z": 0, "g": []}, {"id": "neopren-czepek-skarpetki-rekawiczki", "k": "Pływanie", "n": "Neopren: czepek, skarpetki, rękawiczki", "u": "woda poniżej 16 °C", "s": [3], "z": 0, "g": []}, {"id": "uprzaz-x2", "k": "Wspinanie", "n": "Uprząż x2", "u": "", "s": [4], "z": 0, "g": []}, {"id": "uprzaz-lekka-lodowcowa", "k": "Wspinanie", "n": "Uprząż lekka (lodowcowa)", "u": "", "s": [5], "z": 0, "g": []}, {"id": "zestaw-ferratowy-z-absorberem-x2", "k": "Wspinanie", "n": "Zestaw ferratowy z absorberem x2", "u": "sprawdzić datę produkcji taśm", "s": [4], "z": 0, "g": []}, {"id": "rekawiczki-ferratowe", "k": "Wspinanie", "n": "Rękawiczki ferratowe", "u": "", "s": [0, 4, 7], "z": 0, "g": []}, {"id": "lina-dynamiczna", "k": "Wspinanie", "n": "Lina dynamiczna", "u": "", "s": [4], "z": 0, "g": []}, {"id": "lina-statyczna", "k": "Wspinanie", "n": "Lina statyczna", "u": "", "s": [4], "z": 0, "g": []}, {"id": "lina-lodowcowa-30-50-m", "k": "Wspinanie", "n": "Lina lodowcowa 30-50 m", "u": "", "s": [5], "z": 0, "g": []}, {"id": "repsznur-lina-pomocnicza-10-m", "k": "Wspinanie", "n": "Repsznur / lina pomocnicza 10 m", "u": "", "s": [4, 5], "z": 0, "g": []}, {"id": "tasmy-i-petle-x4", "k": "Wspinanie", "n": "Taśmy i pętle x4", "u": "", "s": [4, 5], "z": 0, "g": []}, {"id": "ekspresy-x9", "k": "Wspinanie", "n": "Ekspresy x9", "u": "", "s": [4], "z": 0, "g": []}, {"id": "karabinki-hms-x4", "k": "Wspinanie", "n": "Karabinki HMS x4", "u": "", "s": [4, 5], "z": 0, "g": []}, {"id": "karabinki-stalowe", "k": "Wspinanie", "n": "Karabinki stalowe", "u": "", "s": [4], "z": 0, "g": []}, {"id": "reverso-przyrzad-asekuracyjny", "k": "Wspinanie", "n": "Reverso / przyrząd asekuracyjny", "u": "", "s": [4, 5], "z": 0, "g": []}, {"id": "przyrzady-zaciskowe-tibloc-micro-traxion", "k": "Wspinanie", "n": "Przyrządy zaciskowe (Tibloc, Micro Traxion)", "u": "wyciąganie ze szczeliny", "s": [4, 5], "z": 0, "g": []}, {"id": "bloczek-rolki-do-wyciagania", "k": "Wspinanie", "n": "Bloczek + rolki do wyciągania", "u": "", "s": [5], "z": 0, "g": []}, {"id": "magnezja-woreczek", "k": "Wspinanie", "n": "Magnezja + woreczek", "u": "", "s": [4], "z": 0, "g": []}, {"id": "namiot-sledzie-odciagi", "k": "Camping i biwak", "n": "Namiot + śledzie + odciągi", "u": "", "s": [4, 5, 10], "z": 0, "g": [1, 2]}, {"id": "spiwor", "k": "Camping i biwak", "n": "Śpiwór", "u": "temperatura komfortu do warunków", "s": [4, 5, 10], "z": 0, "g": [1, 2]}, {"id": "karimata-materac", "k": "Camping i biwak", "n": "Karimata / materac", "u": "", "s": [4, 5, 10], "z": 0, "g": [1, 2]}, {"id": "pachta-biwakowa-kokon-awaryjny", "k": "Camping i biwak", "n": "Płachta biwakowa / kokon awaryjny", "u": "", "s": [4, 5, 7, 8, 9], "z": 0, "g": []}, {"id": "kuchenka-gazowa-jetboil", "k": "Camping i biwak", "n": "Kuchenka gazowa / Jetboil", "u": "", "s": [4, 5, 10], "z": 0, "g": [1, 2]}, {"id": "kartusze-gazowe-x2", "k": "Camping i biwak", "n": "Kartusze gazowe x2", "u": "nie przewieziesz samolotem", "s": [4, 5, 10], "z": 0, "g": [1, 2]}, {"id": "menazki-sztucce-kubek", "k": "Camping i biwak", "n": "Menażki + sztućce + kubek", "u": "", "s": [4, 5, 10], "z": 0, "g": [1, 2]}, {"id": "ostry-noz-maa-deska", "k": "Camping i biwak", "n": "Ostry nóż + mała deska", "u": "", "s": [4, 5, 10], "z": 0, "g": [1, 2]}, {"id": "zmywak-pyn-reczniki-papierowe", "k": "Camping i biwak", "n": "Zmywak + płyn + ręczniki papierowe", "u": "", "s": [4, 5, 10], "z": 0, "g": [1, 2]}, {"id": "siedzisko-kawaek-karimaty", "k": "Camping i biwak", "n": "Siedzisko / kawałek karimaty", "u": "", "s": [4, 5, 10], "z": 0, "g": [1, 2]}, {"id": "worki-butelki-na-wode-2-l", "k": "Camping i biwak", "n": "Worki / butelki na wodę 2 l", "u": "na lodowcu nie ma kranu", "s": [4, 5, 10], "z": 0, "g": [2]}, {"id": "papier-toaletowy-worek-na-smieci", "k": "Camping i biwak", "n": "Papier toaletowy + worek na śmieci", "u": "", "s": [0, 4, 5, 7, 10], "z": 0, "g": [2]}, {"id": "karty-kosci-gry-planszowe", "k": "Camping i biwak", "n": "Karty, kości, gry planszowe", "u": "", "s": [4, 5, 10], "z": 0, "g": []}, {"id": "recznik-szybkoschnacy", "k": "Higiena i różne", "n": "Ręcznik szybkoschnący", "u": "", "s": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "kosmetyczka-szczoteczka-pasta-zel-dezodo", "k": "Higiena i różne", "n": "Kosmetyczka: szczoteczka, pasta, żel, dezodorant", "u": "", "s": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "chusteczki-nawilzane", "k": "Higiena i różne", "n": "Chusteczki nawilżane", "u": "", "s": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "krem-ochronny-do-twarzy", "k": "Higiena i różne", "n": "Krem ochronny do twarzy", "u": "mróz i wiatr", "s": [2, 5], "z": 0, "g": []}, {"id": "perfumy", "k": "Higiena i różne", "n": "Perfumy", "u": "", "s": [3], "z": 0, "g": [0]}, {"id": "worki-na-mokre-i-brudne-rzeczy", "k": "Higiena i różne", "n": "Worki na mokre i brudne rzeczy", "u": "", "s": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "z": 0, "g": []}, {"id": "tasma-naprawcza-duct-tape", "k": "Higiena i różne", "n": "Taśma naprawcza (duct tape)", "u": "", "s": [1, 2, 4, 5, 6, 8, 9], "z": 0, "g": []}, {"id": "iga-nitka-agrafki", "k": "Higiena i różne", "n": "Igła, nitka, agrafki", "u": "", "s": [4, 5, 6, 7, 8, 9], "z": 0, "g": []}]}/*DATA_END*/;
-const VER = "2026-09-07";
-const KRAJ = ["Polska","Zagranica"];
-const NOCLEG = ["Kwatera","Camping","Dziko"];
-const LS = "pakowanie.v1";
+// ====== dane: baza z GitHuba (publiczne repo), kopia w localStorage na offline ======
+const URL_BAZY = "https://raw.githubusercontent.com/kalikalicki-dev/pakowanie/main/dane/sprzet.json";
+const LS = { baza: "pakowanie:baza", wybor: "pakowanie:wybor", odh: "pakowanie:odh:" };
+let B = null;              // baza (format v4)
+let W = { tagi: [], zagranica: false, noclegi: [], pora: "Lato" };   // wybór — nazwy, nie indeksy (odporne na reorder)
+const $ = id => document.getElementById(id);
+const ls = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+};
 
-let st = {sport:0, kraj:0, nocleg:0, checked:{}, custom:[], ov:{}, showHidden:false};
-try{ Object.assign(st, JSON.parse(localStorage.getItem(LS)||"{}")); }catch(e){}
-st.ov = st.ov || {}; st.custom = st.custom || {}; if(!Array.isArray(st.custom)) st.custom = [];
-const save = () => localStorage.setItem(LS, JSON.stringify(st));
-let editMode = false, cur = null;
+function slug(s) { return s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "poz"; }
 
-/* pozycja + nadpisanie */
-function merged(){
-  const out = [];
-  BASE.items.forEach(it => {
-    const o = st.ov[it.id];
-    out.push(o ? Object.assign({}, it, o) : it);
-  });
-  st.custom.forEach(c => out.push(Object.assign({}, c, st.ov[c.id] || {})));
-  return out;
+async function pobierzBaze(pokazBlad) {
+  try {
+    const r = await fetch(URL_BAZY, { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const d = await r.json();
+    if (d.wersja !== 4) throw new Error("Baza w formacie v" + d.wersja + " — aplikacja czyta v4");
+    B = d; ls.set(LS.baza, { d, kiedy: Date.now() });
+    return true;
+  } catch (e) {
+    if (pokazBlad) $("baza-info").textContent = "Nie udało się pobrać bazy: " + e.message;
+    return false;
+  }
 }
-const visible = () => merged().filter(it =>
-  (st.showHidden || !it.hidden) &&
-  it.s.includes(st.sport) &&
-  (!it.z || st.kraj === 1) &&
-  (!it.g.length || it.g.includes(st.nocleg))
-);
-const key = () => "s" + st.sport;
-const isOn = id => !!(st.checked[key()] && st.checked[key()][id]);
-const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 
-function chips(el, labels, get, set, alt){
+// ====== logika v4 — 1:1 z app/model.py ======
+function tagDostepny(nazwa, pora) { return (B.tagi_pory?.[nazwa] ?? B.pory).includes(pora); }
+function efektywne() {                              // indeksy tagów zaznaczonych i dostępnych w porze
+  return W.tagi.map(n => B.tagi.indexOf(n)).filter(i => i >= 0 && tagDostepny(B.tagi[i], W.pora));
+}
+function widoczne() {
+  const t = new Set(efektywne()), n = new Set(W.noclegi.map(x => B.noclegi.indexOf(x)).filter(i => i >= 0));
+  return B.pozycje.filter(p =>
+    (p.zawsze || p.tagi.some(i => t.has(i)) || p.noclegi.some(i => n.has(i)))
+    && (!p.tylko_zagranica || W.zagranica)
+    && (!p.tylko_pora || p.tylko_pora === W.pora));
+}
+function wgKategorii(poz) {
+  const g = new Map(B.kategorie.map(k => [k, []]));
+  for (const p of poz) { if (!g.has(p.kategoria)) g.set(p.kategoria, []); g.get(p.kategoria).push(p); }
+  return [...g].filter(([, v]) => v.length);
+}
+function nazwyTagow() { return efektywne().sort((a, b) => a - b).map(i => B.tagi[i]).join(" + "); }
+function klucz() {       // jak Wybor.klucz() w Pythonie — ta sama lista = te same odhaczenia
+  const t = efektywne().sort((a, b) => a - b).join(","), n = W.noclegi.map(x => B.noclegi.indexOf(x)).filter(i => i >= 0).sort((a, b) => a - b).join(",");
+  return `t${t}|z${W.zagranica ? 1 : 0}|n${n}|p${slug(W.pora)}`;
+}
+function opis() {
+  const kraj = W.zagranica ? B.kraje[1] : B.kraje[0];
+  const noc = W.noclegi.filter(x => B.noclegi.includes(x)).join(" + ");
+  return [nazwyTagow() || "bez sportów", kraj, noc, W.pora].filter(Boolean);
+}
+
+// ====== ekran wyboru ======
+function seg(el, opcje, wybrana, cb) {
   el.innerHTML = "";
-  labels.forEach((lab, i) => {
-    const b = document.createElement("button");
-    b.className = "chip" + (alt ? " alt" : "");
-    b.textContent = lab;
-    b.setAttribute("aria-pressed", get() === i);
-    b.onclick = () => { set(i); save(); render(); };
-    el.appendChild(b);
-  });
+  for (const o of opcje) { const b = document.createElement("button"); b.textContent = o; if (o === wybrana) b.classList.add("on"); b.onclick = () => cb(o); el.appendChild(b); }
 }
+function chips(el, opcje, zazn, cb, dostepny) {
+  el.innerHTML = "";
+  for (const o of opcje) {
+    const b = document.createElement("button"); b.className = "chip"; b.textContent = o;
+    if (zazn.includes(o)) b.classList.add("on");
+    if (dostepny && !dostepny(o)) b.disabled = true;
+    b.onclick = () => cb(o); el.appendChild(b);
+  }
+}
+function rysujWybor() {
+  if (!B) return;
+  seg($("kraj"), B.kraje, W.zagranica ? B.kraje[1] : B.kraje[0], o => { W.zagranica = o === B.kraje[1]; zmiana(); });
+  chips($("noclegi"), B.noclegi, W.noclegi, o => { W.noclegi = W.noclegi.includes(o) ? W.noclegi.filter(x => x !== o) : [...W.noclegi, o]; zmiana(); });
+  seg($("pora"), B.pory, W.pora, o => { W.pora = o; zmiana(); });
+  chips($("tagi"), B.tagi, W.tagi, o => { W.tagi = W.tagi.includes(o) ? W.tagi.filter(x => x !== o) : [...W.tagi, o]; zmiana(); }, o => tagDostepny(o, W.pora));
+  const poz = widoczne(), grupy = wgKategorii(poz), nZ = poz.filter(p => p.zawsze).length;
+  $("podsumowanie").innerHTML = efektywne().length || W.noclegi.length
+    ? `<b>${poz.length}</b> pozycji w ${grupy.length} kategoriach<br>${nazwyTagow() || "bez sportów"}`
+    : `Zaznacz co najmniej jeden sport — bez tego na liście są tylko pozycje „zawsze” (${nZ}).`;
+  const c = ls.get(LS.baza, null);
+  $("baza-info").textContent = `${B.pozycje.length} pozycji · baza z ${c ? new Date(c.kiedy).toLocaleString("pl-PL", { dateStyle: "short", timeStyle: "short" }) : "?"}`;
+}
+function zmiana() { ls.set(LS.wybor, W); rysujWybor(); }
 
-function render(){
-  document.body.classList.toggle("edit", editMode);
-  document.getElementById("bEdit").classList.toggle("pri", editMode);
-  chips(rSport, BASE.sports.map(s => s.replace(/^\d+\.\s*/,"")), () => st.sport, v => st.sport = v);
-  chips(rKraj, KRAJ, () => st.kraj, v => st.kraj = v, true);
-  chips(rNocleg, NOCLEG, () => st.nocleg, v => st.nocleg = v, true);
-
-  const its = visible();
-  const list = document.getElementById("list");
-  list.innerHTML = "";
-  if(!its.length) list.innerHTML = '<p class="empty">Brak pozycji dla tego zestawu.</p>';
-  let cat = null, ul = null, done = 0;
-  its.forEach(it => {
-    if(it.k !== cat){
-      cat = it.k;
-      const h = document.createElement("h2"); h.textContent = cat; list.appendChild(h);
-      ul = document.createElement("ul"); list.appendChild(ul);
+// ====== ekran listy ======
+let st = {}, K = "";
+const CHECK = '<svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#12161C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function rysujListe() {
+  const m = $("main"); m.innerHTML = "";
+  let total = 0, done = 0;
+  for (const [kat, items] of wgKategorii(widoczne())) {
+    const h = document.createElement("h2"); h.textContent = kat; m.appendChild(h);
+    const ul = document.createElement("ul");
+    for (const p of items) {
+      total++;
+      const li = document.createElement("li");
+      if (st[p.id]) { li.classList.add("on"); done++; }
+      li.innerHTML = '<div class="box">' + CHECK + '</div><div class="txt"><div class="n"></div>' + (p.uwaga ? '<div class="u"></div>' : '') + '</div>';
+      li.querySelector(".n").textContent = p.nazwa;
+      if (p.uwaga) li.querySelector(".u").textContent = p.uwaga;
+      li.onclick = () => { if (st[p.id]) delete st[p.id]; else st[p.id] = 1; ls.set(LS.odh + K, st); rysujListe(); };
+      ul.appendChild(li);
     }
-    const on = isOn(it.id); if(on && !editMode) done++;
-    const li = document.createElement("li");
-    li.className = (on ? "on " : "") + (it.hidden ? "hid" : "");
-    li.innerHTML = '<span class="box"></span><span class="nm">' + esc(it.n) +
-      (st.ov[it.id] ? '<span class="tag">EDYT</span>' : '') +
-      (it.own ? '<span class="tag">MOJE</span>' : '') +
-      (it.hidden ? '<span class="tag">UKRYTE</span>' : '') +
-      (it.u ? '<span class="uw">' + esc(it.u) + '</span>' : '') + '</span>';
-    li.onclick = () => {
-      if(editMode){ openEdit(it); return; }
-      const k = key();
-      st.checked[k] = st.checked[k] || {};
-      if(st.checked[k][it.id]) delete st.checked[k][it.id]; else st.checked[k][it.id] = 1;
-      save(); render();
-    };
-    ul.appendChild(li);
-  });
-  document.getElementById("done").textContent = editMode ? "—" : done;
-  document.getElementById("tot").textContent = its.length;
-  document.getElementById("pi").style.width = (!editMode && its.length ? done / its.length * 100 : 0) + "%";
-}
-
-/* ---- edytor ---- */
-function marks(el, labels, sel, multi){
-  el.innerHTML = "";
-  labels.forEach((lab, i) => {
-    const b = document.createElement("button");
-    b.className = "mk"; b.textContent = lab;
-    b.setAttribute("aria-pressed", sel.includes(i));
-    b.onclick = () => {
-      const on = b.getAttribute("aria-pressed") === "true";
-      if(!multi){ [...el.children].forEach(x => x.setAttribute("aria-pressed","false")); }
-      b.setAttribute("aria-pressed", !on);
-    };
-    el.appendChild(b);
-  });
-}
-const picked = el => [...el.children].map((b,i) => b.getAttribute("aria-pressed")==="true" ? i : -1).filter(i => i>=0);
-
-function openEdit(it){
-  cur = it;
-  eTitle.textContent = it.k;
-  eName.value = it.n; eUw.value = it.u || "";
-  marks(eS, BASE.sports.map(s => s.replace(/^\d+\.\s*/,"")), it.s, true);
-  marks(eZ, ["Zawsze","Tylko zagranica"], [it.z ? 1 : 0], false);
-  marks(eG, NOCLEG, it.g, true);
-  eHide.textContent = it.hidden ? "Przywróć" : (it.own ? "Usuń" : "Ukryj");
-  dEdit.showModal();
-}
-eCancel.onclick = () => dEdit.close();
-eSave.onclick = () => {
-  const s = picked(eS);
-  if(!eName.value.trim()){ alert("Nazwa nie może być pusta."); return; }
-  if(!s.length){ alert("Wybierz co najmniej jeden sport."); return; }
-  st.ov[cur.id] = {n:eName.value.trim(), u:eUw.value.trim(), s:s, z:picked(eZ)[0]===1?1:0,
-                   g:picked(eG), hidden:cur.hidden?1:0};
-  save(); dEdit.close(); render();
-};
-eHide.onclick = () => {
-  if(cur.own && !cur.hidden){
-    if(!confirm("Usunąć własną pozycję?")) return;
-    st.custom = st.custom.filter(c => c.id !== cur.id); delete st.ov[cur.id];
-  } else {
-    st.ov[cur.id] = Object.assign({}, st.ov[cur.id] || {n:cur.n,u:cur.u,s:cur.s,z:cur.z,g:cur.g},
-                                  {hidden: cur.hidden ? 0 : 1});
+    m.appendChild(ul);
   }
-  save(); dEdit.close(); render();
-};
-
-document.getElementById("bEdit").onclick = () => { editMode = !editMode; render(); };
-document.getElementById("bAdd").onclick = () => {
-  const it = {id:"c"+Date.now(), k:"Moje pozycje", n:"", u:"", s:[st.sport], z:0, g:[], own:1};
-  st.custom.push(it); save();
-  openEdit(it);
-};
-document.getElementById("bReset").onclick = () => {
-  if(confirm("Odznaczyć wszystko dla: " + BASE.sports[st.sport] + "?")){
-    st.checked[key()] = {}; save(); render();
-  }
-};
-
-/* ---- dane: eksport / import ---- */
-const cntChanges = () => Object.keys(st.ov).length + st.custom.length;
-document.getElementById("bMenu").onclick = () => {
-  mInfo.textContent = "Zmian lokalnych: " + Object.keys(st.ov).length + " nadpisań, " +
-    st.custom.length + " własnych pozycji. Wersja bazy: " + VER + ".";
-  mHidCnt.textContent = st.showHidden ? "teraz widoczne" : "teraz schowane";
-  dMenu.showModal();
-};
-mClose.onclick = () => dMenu.close();
-mHidden.onclick = () => { st.showHidden = !st.showHidden; save(); dMenu.close(); render(); };
-
-async function deliver(name, text, type){
-  const file = new File([text], name, {type:type});
-  if(navigator.canShare && navigator.canShare({files:[file]})){
-    try{ await navigator.share({files:[file], title:name}); return true; }catch(e){ if(e.name==="AbortError") return false; }
-  }
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([text],{type:type}));
-  a.download = name; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  return true;
+  $("done").textContent = done; $("total").textContent = total;
+  $("prog").style.width = total ? (100 * done / total) + "%" : "0";
+  $("stopka").textContent = `${total} pozycji · ${new Date().toLocaleDateString("pl-PL")}`;
 }
-const stamp = () => new Date().toISOString().slice(0,10);
-
-mJson.onclick = async () => {
-  const dump = JSON.stringify({ver:VER, date:new Date().toISOString(), ov:st.ov,
-    custom:st.custom, checked:st.checked}, null, 1);
-  await deliver("pakowanie-backup-" + stamp() + ".json", dump, "application/json");
-};
-
-mHtml.onclick = async () => {
-  let src;
-  try{
-    src = await fetch("./index.html", {cache:"no-store"}).then(r => r.text());
-  }catch(e){
-    alert("Nie mogę odczytać index.html (brak sieci). Zrób backup JSON i wgraj go później.");
-    return;
-  }
-  const items = merged().filter(it => !it.hidden).map(it => ({
-    id:it.id, k:it.k, n:it.n, u:it.u || "", s:it.s, z:it.z ? 1 : 0, g:it.g
-  }));
-  const data = JSON.stringify({sports:BASE.sports, items:items}).replace(/</g,"\\u003c");
-  const ver = stamp();
-  const out = src
-    .replace(/\/\*DATA_START\*\/[\s\S]*?\/\*DATA_END\*\//, "/*DATA_START*/" + data + "/*DATA_END*/")
-    .replace(/const VER = "[^"]*"/, 'const VER = "' + ver + '"');
-  const ok = await deliver("index.html", out, "text/html");
-  if(ok) alert("Plik gotowy (" + items.length + " pozycji).\n\nWgraj go na GitHub jako index.html, a POTEM w tym menu użyj 'Wyczyść lokalne zmiany'.");
-};
-
-mClear.onclick = () => {
-  if(!confirm("Usunąć " + cntChanges() + " lokalnych zmian? Rób to tylko po wgraniu nowego index.html na GitHub.")) return;
-  st.ov = {}; st.custom = []; st.showHidden = false; save(); dMenu.close(); render();
-};
-
-mImp.onclick = () => { dMenu.close(); dImp.showModal(); };
-iCancel.onclick = () => dImp.close();
-function applyImport(txt){
-  let d;
-  try{ d = JSON.parse(txt); }catch(e){ alert("To nie jest poprawny JSON."); return; }
-  if(!d || typeof d !== "object" || (!d.ov && !d.custom)){ alert("Brak danych do wczytania."); return; }
-  st.ov = d.ov || {}; st.custom = Array.isArray(d.custom) ? d.custom : [];
-  if(d.checked) st.checked = d.checked;
-  save(); dImp.close(); render();
-  alert("Wczytano: " + Object.keys(st.ov).length + " nadpisań, " + st.custom.length + " własnych pozycji.");
+function pokazListe() {
+  K = klucz(); st = ls.get(LS.odh + K, {});
+  $("tytul").textContent = nazwyTagow() || "Lista";
+  $("parametry").innerHTML = opis().map(x => "<span>" + x.replace(/</g, "&lt;") + "</span>").join("");
+  $("ekran-wybor").classList.add("hidden"); $("ekran-lista").classList.remove("hidden");
+  window.scrollTo(0, 0); rysujListe();
 }
-iOk.onclick = () => applyImport(iTxt.value);
-iFile.onchange = e => {
-  const f = e.target.files[0]; if(!f) return;
-  const r = new FileReader(); r.onload = () => applyImport(r.result); r.readAsText(f);
-};
+function pokazWybor() { $("ekran-lista").classList.add("hidden"); $("ekran-wybor").classList.remove("hidden"); rysujWybor(); }
 
-render();
-if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+// ====== start ======
+$("pokaz").onclick = pokazListe;
+$("wroc").onclick = pokazWybor;
+$("zeruj").onclick = () => { W.tagi = []; zmiana(); };
+$("odswiez").onclick = async () => { $("baza-info").textContent = "Pobieram…"; await pobierzBaze(true); rysujWybor(); };
+$("reset").onclick = () => { if (confirm("Wyczyścić wszystkie odhaczenia tej listy?")) { st = {}; ls.set(LS.odh + K, st); rysujListe(); } };
+$("hide").onclick = e => { document.body.classList.toggle("hide"); e.target.textContent = document.body.classList.contains("hide") ? "Pokaż odhaczone" : "Ukryj odhaczone"; };
+
+(async () => {
+  const c = ls.get(LS.baza, null);
+  if (c) B = c.d;                                   // najpierw kopia offline, potem odświeżenie w tle
+  W = { ...W, ...ls.get(LS.wybor, {}) };
+  rysujWybor();
+  const ok = await pobierzBaze(!B);
+  if (ok) rysujWybor();
+  if (!B) $("baza-info").textContent += " — potrzebny internet przy pierwszym uruchomieniu.";
+})();
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
 </html>

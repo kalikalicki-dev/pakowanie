@@ -4,7 +4,11 @@ Lista sprzętu na wyjazdy sportowe: pozycje × sporty (tagi, suma) + noclegi (su
 (kraj, pora roku). Cała obsługa na PC (aplikacja PyQt6, dwie zakładki: **Wybór** i **Lista**).
 Na telefon idzie **jedna statyczna lista na konkretny wyjazd**: PDF z klikalnymi checkboxami (iPhone → aplikacja Pliki)
 albo jeden plik HTML (Android / PC). Przenosisz ją sam (AirDrop, mail, dysk). Tytuł listy generuje się sam: `{tagi} · {data}`.
-Publikacja na GitHub Pages została usunięta (09/2026) — stara strona https://kalikalicki-dev.github.io/pakowanie/ nie jest już aktualizowana.
+
+Od 12/2026 jest też **aplikacja mobilna** (`index.html` w korzeniu): ta sama logika v4 w przeglądarce, baza pobierana
+z `dane/sprzet.json` na GitHubie (⟳ w nagłówku), odhaczenia w telefonie. Działa jako PWA
+(https://kalikalicki-dev.github.io/pakowanie/ — iPhone: Safari ▸ Udostępnij ▸ „Do ekranu początkowego”) i jako natywna
+apka iOS/Android przez Capacitor — patrz `mobile/README.md`. Edycja bazy nadal tylko na PC; `git push` = nowa baza w telefonie.
 
 ## Struktura
 
@@ -22,7 +26,9 @@ app/                  aplikacja desktop (PyQt6)
 dane/sprzet.json      ŹRÓDŁO PRAWDY — baza sprzętu (format v4); kategoria „Leki” pusta (każdy wpisuje swoje)
 dane/odhaczenia.json  stan odhaczeń list pakowanych z PC (per zestaw tagów|kraj|noclegi|pora); można kasować
 listy/                domyślne miejsce zapisu list (PDF/HTML) — lista_<data>_<tagi>.pdf
-pwa/                  archiwum starej PWA i ostatniej opublikowanej listy — nieużywane
+index.html            aplikacja mobilna / PWA (+ manifest.webmanifest, sw.js, icon-*.png) — logika v4 w JS, 1:1 z model.py
+mobile/               opakowanie Capacitor (iOS / Android): package.json, capacitor.config.json, kopiuj.mjs; instrukcja w mobile/README.md
+pwa/                  archiwum starej PWA (v1) — nieużywane
 tests/test_model.py   niezmienniki modelu (reguła widoczności, słowniki, migracje) — pytest; build_exe.bat wymaga zielonych testów
 zrodla/               baza_domyslna.py (dist\sprzet.json bez leków) + archiwum: sprzet_v1/v2.json, leki_stare.json, publish_archiwum.py, stary xlsx
 pakowanie.py          launcher dla PyInstallera

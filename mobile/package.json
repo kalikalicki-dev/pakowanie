@@ -1,0 +1,20 @@
+{
+  "name": "pakowanie-mobile",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Pakowanie — checklista wyjazdowa: opakowanie Capacitor (iOS / Android) dla index.html z korzenia repo",
+  "scripts": {
+    "www": "node kopiuj.mjs",
+    "sync": "npm run www && npx cap sync",
+    "ios": "npm run sync && npx cap open ios",
+    "android": "npm run sync && npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/ios": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}

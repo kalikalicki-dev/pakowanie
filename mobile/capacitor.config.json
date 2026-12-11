@@ -1,0 +1,7 @@
+{
+  "appId": "pl.altercraft.pakowanie",
+  "appName": "Pakowanie",
+  "webDir": "www",
+  "ios": { "contentInset": "always" },
+  "android": { "allowMixedContent": false }
+}
