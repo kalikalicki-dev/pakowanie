@@ -1,4 +1,5 @@
-"""Okno główne (kompaktowe, dwie zakładki): „Wybór” = tagi + noclegi + kraj + wyjścia, „Lista” = podgląd z odhaczaniem.
+"""Okno główne (kompaktowe, dwie zakładki): „Wybór” = kraj + noclegi + pora roku + sporty (tagi) + wyjścia,
+„Lista” = podgląd z odhaczaniem.
 Edycja bazy (w tym leków) w osobnym, szerokim oknie „Baza sprzętu”; słowniki tagów w dialogu Grupy.
 """
 from __future__ import annotations
@@ -7,9 +8,9 @@ import datetime
 from pathlib import Path
 
 from PyQt6.QtCore import QSettings, Qt, QTimer, QUrl
-from PyQt6.QtGui import QAction, QDesktopServices, QKeySequence
+from PyQt6.QtGui import QAction, QColor, QDesktopServices, QKeySequence
 from PyQt6.QtWidgets import (
-    QAbstractItemView, QButtonGroup, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFileDialog, QFormLayout,
+    QAbstractItemView, QButtonGroup, QCheckBox, QDialog, QDialogButtonBox, QFileDialog,
     QGridLayout, QGroupBox, QHBoxLayout, QHeaderView, QInputDialog, QLabel, QLineEdit, QListWidget, QListWidgetItem,
     QMainWindow, QMessageBox, QPushButton, QRadioButton, QSizePolicy, QTableView,
     QTabWidget, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget,
@@ -41,20 +42,21 @@ def _akcja(parent, tekst, slot, skrot=None, tip=None) -> QAction:
 # =====================================================================================
 class GrupyDialog(QDialog):
     OPISY = {
-        "tagi": "Tagi (aktywności, cele, zawody) — DODAJĄ pozycje: pozycja wchodzi na listę, gdy ma dowolny "
-                "z zaznaczonych tagów. Wielokrotny wybór w oknie głównym.",
+        "tagi": "Sporty (tagi) — DODAJĄ pozycje: pozycja wchodzi na listę, gdy ma dowolny z zaznaczonych sportów. "
+                "Wielokrotny wybór w oknie głównym. Pory roku pod listą: sport niedostępny w wybranej porze jest "
+                "w oknie głównym wyszarzony i nie dodaje pozycji.",
         "noclegi": "Noclegi — jak tagi: wielokrotny wybór w oknie głównym, DODAJĄ pozycje z zaznaczonym noclegiem. "
                    "Pozycja bez żadnego noclegu nie zależy od noclegu.",
         "kategorie": "Kategorie — sekcje listy, w tej kolejności. Nową kategorię można też wpisać wprost w tabeli bazy. "
                      "Usunąć można tylko pustą kategorię (bez pozycji).",
     }
-    TYTULY = {"tagi": "Tagi", "noclegi": "Noclegi", "kategorie": "Kategorie"}
+    TYTULY = {"tagi": "Sporty (tagi)", "noclegi": "Noclegi", "kategorie": "Kategorie"}
 
     def __init__(self, baza: Baza, parent=None):
         super().__init__(parent)
         self.baza = baza
         self.zmieniono = False
-        self.setWindowTitle("Grupy — tagi, noclegi, kategorie")
+        self.setWindowTitle("Grupy — sporty, noclegi, kategorie")
         v = QVBoxLayout(self)
         self.tabs = QTabWidget(); v.addWidget(self.tabs, 1)
         self.listy: dict[str, QListWidget] = {}
@@ -69,10 +71,17 @@ class GrupyDialog(QDialog):
                                 ("▲", lambda _, g=grupa: self.przesun(g, -1)), ("▼", lambda _, g=grupa: self.przesun(g, 1))):
                 b = QPushButton(tekst); b.clicked.connect(slot); h.addWidget(b)
             h.addStretch(1); vv.addLayout(h)
+            if grupa == "tagi":                      # pory roku zaznaczonego sportu
+                hp = QHBoxLayout(); hp.addWidget(QLabel("Dostępny w porze roku:"))
+                self.chk_pory: list[QCheckBox] = []
+                for pora in self.baza.pory:
+                    c = QCheckBox(pora); c.toggled.connect(self._pory_tagu); hp.addWidget(c); self.chk_pory.append(c)
+                hp.addStretch(1); vv.addLayout(hp)
+                lw.currentRowChanged.connect(self._pokaz_pory)
             self.listy[grupa] = lw
             self.tabs.addTab(w, self.TYTULY[grupa])
         l_i = QLabel("Zmiana nazwy: dwuklik (kategoria — zmienia się też we wszystkich jej pozycjach). Usunięcie tagu zdejmuje go "
-                     "ze wszystkich pozycji (nieodwracalne po zapisie bazy). Kraj (Polska/Zagranica) jest stały — to flaga, nie słownik.")
+                     "ze wszystkich pozycji (nieodwracalne po zapisie bazy). Kraj (Polska/Zagranica) i pora roku (Lato/Zima) są stałe — to flagi, nie słowniki.")
         l_i.setWordWrap(True); l_i.setStyleSheet("color:#888;font-size:11px"); v.addWidget(l_i)
         bb = QDialogButtonBox(QDialogButtonBox.StandardButton.Close); bb.rejected.connect(self.reject); bb.accepted.connect(self.accept)
         v.addWidget(bb)
@@ -84,9 +93,32 @@ class GrupyDialog(QDialog):
             lw.blockSignals(True); lw.clear()
             for i, n in enumerate(getattr(self.baza, grupa)):
                 it = QListWidgetItem(f"{n}"); it.setFlags(it.flags() | Qt.ItemFlag.ItemIsEditable)
-                it.setToolTip(f"{self.baza.uzycia_tagu(grupa, i)} pozycji")
+                tip = f"{self.baza.uzycia_tagu(grupa, i)} pozycji"
+                if grupa == "tagi":
+                    pory = self.baza.pory_tagu(i)
+                    tip += f"\nPora roku: {' + '.join(pory)}"
+                    if len(pory) < len(self.baza.pory): it.setForeground(QColor("#1F6FB2"))   # ograniczony sezonowo
+                it.setToolTip(tip)
                 lw.addItem(it)
             lw.blockSignals(False)
+        if "tagi" in self.listy: self._pokaz_pory(self.listy["tagi"].currentRow())
+
+    def _pokaz_pory(self, idx: int):
+        """Checkboxy pór roku pokazują zaznaczony sport (edycja nazwy w liście nie zmienia pór)."""
+        ok = 0 <= idx < len(self.baza.tagi)
+        pory = self.baza.pory_tagu(idx) if ok else []
+        for c in self.chk_pory:
+            c.blockSignals(True); c.setEnabled(ok); c.setChecked(c.text() in pory); c.blockSignals(False)
+
+    def _pory_tagu(self, _on: bool):
+        idx = self.listy["tagi"].currentRow()
+        if idx < 0: return
+        try:
+            self.baza.ustaw_pory_tagu(idx, [c.text() for c in self.chk_pory if c.isChecked()])
+            self.zmieniono = True
+        except ValueError as e:
+            QMessageBox.warning(self, "Pora roku", str(e))
+        self._odswiez(); self.listy["tagi"].setCurrentRow(idx)
 
     def _nazwa(self, grupa: str, it: QListWidgetItem):
         lw = self.listy[grupa]; idx = lw.row(it)
@@ -205,6 +237,7 @@ class BazaOkno(QMainWindow):
         l_info = QLabel("Pomarańczowe wiersze = trafią na bieżącą listę (wybór w oknie głównym), niebieskie = „zawsze”. "
                         "Dwuklik edytuje tekst. Kolumny pionowe: tagi (DODAJĄ: pozycja wchodzi, gdy ma dowolny zaznaczony), "
                         "Zawsze = na liście niezależnie od tagów (leki), Zagranica = tylko zagranica, "
+                        "Tylko lato / Tylko zima = pozycja wchodzi wyłącznie w tej porze roku (bez zaznaczenia: zawsze), "
                         "noclegi DODAJĄ jak tagi (pozycja wchodzi, gdy wybrano jej nocleg). Leki: kategoria „Leki” + Zawsze — każdy wpisuje swoje.")
         l_info.setWordWrap(True); l_info.setStyleSheet("color:#888;padding:0 4px;font-size:11px")
         v.addWidget(l_info)
@@ -215,7 +248,7 @@ class BazaOkno(QMainWindow):
         t = self.tabela
         t.setColumnWidth(KOL_KATEGORIA, 170); t.setColumnWidth(KOL_NAZWA, 330); t.setColumnWidth(KOL_UWAGA, 260)
         for c in range(KOL_STALE, self.model.columnCount()):
-            t.setColumnWidth(c, {"tag": 36, "zawsze": 46, "zagr": 46}.get(self.model.sekcja(c), 52))
+            t.setColumnWidth(c, {"tag": 36, "zawsze": 46, "zagr": 46, "pora": 46}.get(self.model.sekcja(c), 52))
 
     def legenda(self):
         """Po zmianie słowników: przelicz wysokość pionowego nagłówka."""
@@ -319,7 +352,7 @@ class MainWindow(QMainWindow):
 
     # ---------- budowa UI ----------
     def _akcje(self):
-        self.a_nowa = _akcja(self, "Nowa (pusta) baza", self.nowa, None, "Pusta baza ze słownikami (tagi, noclegi, kategorie) bieżącej; plik wskażesz przy zapisie")
+        self.a_nowa = _akcja(self, "Nowa (pusta) baza", self.nowa, None, "Pusta baza ze słownikami (sporty, noclegi, kategorie) bieżącej; plik wskażesz przy zapisie")
         self.a_otworz = _akcja(self, "Otwórz bazę…", self.otworz, "Ctrl+O")
         self.a_zapisz = _akcja(self, "Zapisz bazę", self.zapisz, "Ctrl+S")
         self.a_zapisz_jako = _akcja(self, "Zapisz bazę jako…", self.zapisz_jako, "Ctrl+Shift+S")
@@ -328,8 +361,8 @@ class MainWindow(QMainWindow):
         self.a_ostatnia.setCheckable(True); self.a_ostatnia.setChecked(self.wczytuj_ostatnia())
         self.a_ostatnia.toggled.connect(lambda on: self.s.setValue("wczytuj_ostatnia", "true" if on else "false"))
         self.a_baza = _akcja(self, "Edytuj bazę sprzętu…", self.edytuj_baze, "Ctrl+B", "Matryca pozycje × tagi w osobnym oknie (tam też leki)")
-        self.a_grupy = _akcja(self, "Grupy (tagi / noclegi / kategorie)…", self.grupy, "Ctrl+G",
-                              "Dodawanie, usuwanie, zmiana nazw i kolejności tagów")
+        self.a_grupy = _akcja(self, "Grupy (sporty / noclegi / kategorie)…", self.grupy, "Ctrl+G",
+                              "Dodawanie, usuwanie, zmiana nazw, kolejności i pór roku sportów")
         self.a_koniec = _akcja(self, "Zakończ", self.close, "Ctrl+Q")
         self.a_plik = _akcja(self, "Zapisz jako plik HTML…", self.zapisz_plik_html, "Ctrl+E",
                              "Jeden plik HTML do otwarcia na telefonie / dowolnym urządzeniu")
@@ -338,7 +371,7 @@ class MainWindow(QMainWindow):
         self.a_pdf.setEnabled(export_pdf is not None)
         self.a_wyczysc = _akcja(self, "Wyczyść odhaczenia", self.wyczysc_odhaczenia, None, "Zeruje odhaczenia bieżącej listy")
         self.a_ukryj = _akcja(self, "Ukryj odhaczone", self.ukryj_odhaczone, "Ctrl+H"); self.a_ukryj.setCheckable(True)
-        self.a_zeruj = _akcja(self, "Odznacz wszystkie tagi", self.zeruj_tagi, "Ctrl+0")
+        self.a_zeruj = _akcja(self, "Odznacz wszystkie sporty", self.zeruj_tagi, "Ctrl+0")
 
         mb = self.menuBar()
         m = mb.addMenu("&Plik")
@@ -360,24 +393,33 @@ class MainWindow(QMainWindow):
 
     def _zakladka_wybor(self) -> QWidget:
         w = QWidget(); v = QVBoxLayout(w); v.setContentsMargins(8, 8, 8, 8); v.setSpacing(6)
-        # tagi (wielokrotny wybór) — siatka checkboxów budowana z bazy
-        self.gb_tagi = QGroupBox("Tagi  (suma — zaznacz dowolnie wiele)")
-        self.grid_tagi = QGridLayout(self.gb_tagi); self.grid_tagi.setContentsMargins(8, 4, 8, 6)
-        self.grid_tagi.setHorizontalSpacing(12); self.grid_tagi.setVerticalSpacing(2)
-        v.addWidget(self.gb_tagi)
-        # noclegi (wielokrotny wybór, suma — jak tagi) + kraj (jeden wybór)
+        # kolejność wyboru: kraj (1) -> noclegi (wiele) -> pora roku (1) -> sporty (wiele, szarzone porą)
+        self.gb_kraj = QGroupBox("Kraj")
+        h = QHBoxLayout(self.gb_kraj); h.setContentsMargins(8, 4, 8, 6); h.setSpacing(12)
+        self.rb_pl, self.rb_zagr = QRadioButton(), QRadioButton()
+        self.bg_kraj = QButtonGroup(self); self.bg_kraj.addButton(self.rb_pl, 0); self.bg_kraj.addButton(self.rb_zagr, 1)
+        self.rb_pl.setChecked(True)
+        h.addWidget(self.rb_pl); h.addWidget(self.rb_zagr); h.addStretch(1)
+        v.addWidget(self.gb_kraj)
+        self.bg_kraj.idToggled.connect(lambda _id, on: on and self._odswiez_filtr())
+        # noclegi (wielokrotny wybór, suma — jak tagi)
         self.gb_nocleg = QGroupBox("Noclegi  (suma — zaznacz wszystkie, które będą na wyjeździe)")
         self.h_nocleg = QHBoxLayout(self.gb_nocleg); self.h_nocleg.setContentsMargins(8, 4, 8, 6); self.h_nocleg.setSpacing(12)
         self.h_nocleg.addStretch(1)
         v.addWidget(self.gb_nocleg)
-        f = QFormLayout(); f.setContentsMargins(0, 0, 0, 0); f.setHorizontalSpacing(10); f.setVerticalSpacing(4)
-        self.rb_pl, self.rb_zagr = QRadioButton(), QRadioButton()
-        self.bg_kraj = QButtonGroup(self); self.bg_kraj.addButton(self.rb_pl, 0); self.bg_kraj.addButton(self.rb_zagr, 1)
-        self.rb_pl.setChecked(True)
-        h = QHBoxLayout(); h.setSpacing(12); h.addWidget(self.rb_pl); h.addWidget(self.rb_zagr); h.addStretch(1)
-        f.addRow("Kraj", h)
-        v.addLayout(f)
-        self.bg_kraj.idToggled.connect(lambda _id, on: on and self._odswiez_filtr())
+        # pora roku (jeden wybór) — szarzy sporty i ogranicza pozycje „tylko lato / tylko zima”
+        self.gb_pora = QGroupBox("Pora roku")
+        h = QHBoxLayout(self.gb_pora); h.setContentsMargins(8, 4, 8, 6); h.setSpacing(12)
+        self.rb_pora: list[QRadioButton] = []
+        self.bg_pora = QButtonGroup(self)
+        h.addStretch(1)
+        v.addWidget(self.gb_pora)
+        self.bg_pora.idToggled.connect(lambda _id, on: on and self._zastosuj_pore())
+        # sporty = tagi (wielokrotny wybór) — siatka checkboxów budowana z bazy
+        self.gb_tagi = QGroupBox("Sport  (suma — zaznacz dowolnie wiele)")
+        self.grid_tagi = QGridLayout(self.gb_tagi); self.grid_tagi.setContentsMargins(8, 4, 8, 6)
+        self.grid_tagi.setHorizontalSpacing(12); self.grid_tagi.setVerticalSpacing(2)
+        v.addWidget(self.gb_tagi)
         # podsumowanie
         self.l_podsumowanie = QLabel(); self.l_podsumowanie.setWordWrap(True)
         self.l_podsumowanie.setStyleSheet(f"font-weight:600;color:{AKCENT};padding:4px 2px")
@@ -431,11 +473,34 @@ class MainWindow(QMainWindow):
             c = QCheckBox(n); c.setChecked(n in zazn); c.toggled.connect(self._odswiez_filtr)
             self.grid_tagi.addWidget(c, i // KOLUMNY_TAGOW, i % KOLUMNY_TAGOW)
             self.chk_tag.append(c)
+        self._zastosuj_pore(odswiez=False)
+
+    def pora(self) -> str:
+        return next((r.text() for r in self.rb_pora if r.isChecked()), self.baza.pory[0] if self.baza.pory else "")
+
+    def _zastosuj_pore(self, odswiez: bool = True):
+        """Sporty niedostępne w wybranej porze roku: wyszarzone (zaznaczenie zostaje, ale nie liczy się)."""
+        pora = self.pora()
+        for i, c in enumerate(self.chk_tag):
+            ok = i < len(self.baza.tagi) and self.baza.tag_dostepny(i, pora)
+            c.setEnabled(ok)
+            c.setToolTip("" if ok else f"Niedostępne w porze: {pora} (Grupy → Sporty)")
+        if odswiez: self._odswiez_filtr()
 
     def _wypelnij_comba(self):
         """Etykiety radio, checkboxy noclegów i nagłówek bazy z bieżącej bazy (po otwarciu innego pliku też).
         Zaznaczenia noclegów zachowuje po nazwie."""
         self.rb_pl.setText(self.baza.kraje[0]); self.rb_zagr.setText(self.baza.kraje[1] if len(self.baza.kraje) > 1 else "Zagranica")
+        pora = self.pora()
+        for r in self.rb_pora: self.bg_pora.removeButton(r); self.gb_pora.layout().removeWidget(r); r.deleteLater()
+        self.rb_pora.clear()
+        for i, n in enumerate(self.baza.pory):
+            r = QRadioButton(n); self.bg_pora.addButton(r, i); self.gb_pora.layout().insertWidget(i, r); self.rb_pora.append(r)
+        if self.rb_pora:
+            self.bg_pora.blockSignals(True)
+            next((r for r in self.rb_pora if r.text() == pora), self.rb_pora[0]).setChecked(True)
+            self.bg_pora.blockSignals(False)
+        self._zastosuj_pore(odswiez=False)
         zazn = {c.text() for c in self.chk_nocleg if c.isChecked()}
         for c in self.chk_nocleg: self.h_nocleg.removeWidget(c); c.deleteLater()
         self.chk_nocleg.clear()
@@ -451,11 +516,16 @@ class MainWindow(QMainWindow):
         (self.rb_zagr if self.s.value("zagranica", "false") == "true" else self.rb_pl).setChecked(True)
         noclegi = set(self.s.value("noclegi", []) or [])
         for c in self.chk_nocleg: c.blockSignals(True); c.setChecked(c.text() in noclegi); c.blockSignals(False)
+        pora = self.s.value("pora", "")
+        for r in self.rb_pora:
+            if r.text() == pora: r.setChecked(True)
+        self._zastosuj_pore(odswiez=False)
 
     def _zapamietaj_parametry(self):
         self.s.setValue("tagi", [c.text() for c in self.chk_tag if c.isChecked()])
         self.s.setValue("zagranica", "true" if self.rb_zagr.isChecked() else "false")
         self.s.setValue("noclegi", [c.text() for c in self.chk_nocleg if c.isChecked()])
+        self.s.setValue("pora", self.pora())
 
     # ---------- stan ----------
     def _wczytaj(self, p: Path) -> Baza | None:
@@ -469,9 +539,10 @@ class MainWindow(QMainWindow):
         return None
 
     def wybor(self) -> Wybor:
-        return Wybor.z(tagi=[i for i, c in enumerate(self.chk_tag) if c.isChecked()],
+        return Wybor.z(tagi=[i for i, c in enumerate(self.chk_tag) if c.isChecked() and c.isEnabled()],
                        zagranica=self.rb_zagr.isChecked(),
-                       noclegi=[i for i, c in enumerate(self.chk_nocleg) if c.isChecked()])
+                       noclegi=[i for i, c in enumerate(self.chk_nocleg) if c.isChecked()],
+                       pora=self.pora())
 
     def _nazwa_listy(self) -> str:
         return self.baza.tytul(self.wybor(), datetime.date.today())
@@ -514,7 +585,7 @@ class MainWindow(QMainWindow):
         self._licznik()
         n_zawsze = sum(1 for p in poz if p.zawsze)
         if w.pusty():
-            self.l_podsumowanie.setText(f"Zaznacz co najmniej jeden tag — bez tego na liście są tylko pozycje „zawsze” ({n_zawsze}).")
+            self.l_podsumowanie.setText(f"Zaznacz co najmniej jeden sport — bez tego na liście są tylko pozycje „zawsze” ({n_zawsze}).")
         else:
             self.l_podsumowanie.setText(f"{len(poz)} pozycji w {len(grupy)} kategoriach\n{self._nazwa_listy()}")
         self.tabs.setTabText(1, f"Lista ({len(poz)})")
@@ -575,7 +646,7 @@ class MainWindow(QMainWindow):
     def _licznik(self):
         n = getattr(self, "_n_poz", 0); k = len(self.odh.zbior(self._klucz_odh()))
         stan = f"<span style='color:#3FA45B'>{k}/{n} odhaczone</span>" if k else f"{n} pozycji"
-        self.l_licznik.setText(f"{stan}  ·  {self.baza.nazwy_tagow(self.wybor()) or 'bez tagów'}")
+        self.l_licznik.setText(f"{stan}  ·  {self.baza.nazwy_tagow(self.wybor()) or 'bez sportów'}")
         self.l_licznik.setToolTip(f"{n} pozycji w {getattr(self, '_n_kat', 0)} kategoriach, odhaczonych {k}\n{self.baza.opis_wyboru(self.wybor())}")
 
     def _skocz_do_bazy(self, item: QTreeWidgetItem, _col: int):
@@ -626,6 +697,7 @@ class MainWindow(QMainWindow):
         """Pusta baza; słowniki (tagi, noclegi, kategorie) przejmuje z bieżącej, żeby nie zaczynać od zera."""
         if not self._potwierdz_porzucenie(): return
         b = Baza(tagi=list(self.baza.tagi), kraje=list(self.baza.kraje), noclegi=list(self.baza.noclegi),
+                 pory=list(self.baza.pory), tagi_pory={k: list(v) for k, v in self.baza.tagi_pory.items()},
                  kategorie=list(self.baza.kategorie))
         self._ustaw_baze(b, None)
         self.statusBar().showMessage("Nowa pusta baza — plik wskażesz przy zapisie (Ctrl+S)", 6000)
@@ -693,7 +765,7 @@ class MainWindow(QMainWindow):
     def _sprawdz_przed_eksportem(self) -> bool:
         """Pusty wybór -> ostrzeżenie; baza z niezapisanymi zmianami: zapisać / generować mimo to / anuluj."""
         if self.wybor().pusty():
-            QMessageBox.warning(self, "Pusta lista", "Nie zaznaczono żadnego tagu — na liście byłyby tylko pozycje „zawsze”."); return False
+            QMessageBox.warning(self, "Pusta lista", "Nie zaznaczono żadnego sportu — na liście byłyby tylko pozycje „zawsze”."); return False
         if not self.dirty: return True
         r = QMessageBox.question(self, "Niezapisane zmiany",
                                  "Baza ma niezapisane zmiany. Lista i tak powstanie z bieżącego stanu — zapisać bazę?",

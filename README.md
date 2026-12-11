@@ -1,7 +1,7 @@
-# Pakowanie — checklista wyjazdowa (v3)
+# Pakowanie — checklista wyjazdowa (v4)
 
-Lista sprzętu na wyjazdy sportowe: pozycje × tagi (aktywności, cele, zawody — jedna grupa, suma) + dwa warunki
-ograniczające (kraj, nocleg). Cała obsługa na PC (aplikacja PyQt6, dwie zakładki: **Wybór** i **Lista**).
+Lista sprzętu na wyjazdy sportowe: pozycje × sporty (tagi, suma) + noclegi (suma) + dwa warunki ograniczające
+(kraj, pora roku). Cała obsługa na PC (aplikacja PyQt6, dwie zakładki: **Wybór** i **Lista**).
 Na telefon idzie **jedna statyczna lista na konkretny wyjazd**: PDF z klikalnymi checkboxami (iPhone → aplikacja Pliki)
 albo jeden plik HTML (Android / PC). Przenosisz ją sam (AirDrop, mail, dysk). Tytuł listy generuje się sam: `{tagi} · {data}`.
 Publikacja na GitHub Pages została usunięta (09/2026) — stara strona https://kalikalicki-dev.github.io/pakowanie/ nie jest już aktualizowana.
@@ -14,13 +14,13 @@ app/                  aplikacja desktop (PyQt6)
   mainwindow.py         okno główne (zakładki Wybór / Lista), okno „Baza sprzętu”, dialog Grupy
   widgety.py            delegaty, stan odhaczeń (Odhaczenia)
   table_model.py        model matrycy (checkboxy) + filtr szukaj/tylko z listy
-  model.py              dane (Baza, Pozycja, Wybor), reguła widoczności, słowniki tagów, migracje v1/v2 -> v3
+  model.py              dane (Baza, Pozycja, Wybor), reguła widoczności, słowniki tagów, pory roku, migracje v1/v2/v3 -> v4
   sciezki.py            ścieżki: katalog programu (repo / obok exe), fonty, katalog list obok bazy
   export_html.py        lista na wyjazd -> jeden plik HTML (telefon)
   export_pdf.py         lista na wyjazd -> PDF 70x148 mm z checkboxami AcroForm (reportlab)
   fonts/                DejaVu Sans osadzane w PDF
-dane/sprzet.json      ŹRÓDŁO PRAWDY — baza sprzętu (format v3), razem z lekami autora (kategoria „Leki”, flaga „zawsze”)
-dane/odhaczenia.json  stan odhaczeń list pakowanych z PC (per zestaw tagów|kraj|nocleg); można kasować
+dane/sprzet.json      ŹRÓDŁO PRAWDY — baza sprzętu (format v4); kategoria „Leki” pusta (każdy wpisuje swoje)
+dane/odhaczenia.json  stan odhaczeń list pakowanych z PC (per zestaw tagów|kraj|noclegi|pora); można kasować
 listy/                domyślne miejsce zapisu list (PDF/HTML) — lista_<data>_<tagi>.pdf
 pwa/                  archiwum starej PWA i ostatniej opublikowanej listy — nieużywane
 tests/test_model.py   niezmienniki modelu (reguła widoczności, słowniki, migracje) — pytest; build_exe.bat wymaga zielonych testów
@@ -69,17 +69,26 @@ pyta gdzie); Zapisz jako (Ctrl+Shift+S — odhaczenia jadą razem z bazą); „P
 
 ### Zakładka „Wybór”
 
+Kolejność w oknie, z góry na dół:
+
 | wymiar | wybór | działanie |
 |---|---|---|
-| **Tagi** | wiele (checkboxy, 2 kolumny) | DODAJĄ: pozycja wchodzi, gdy ma dowolny zaznaczony tag. Rower + Morze = sprzęt rowerowy ∪ „morski” |
 | **Kraj** | jeden (radio) | OGRANICZA: pozycje „tylko zagranica” wchodzą tylko przy Zagranica |
-| **Noclegi** | wiele (checkboxy) | DODAJĄ jak tagi: pozycja z zaznaczonym noclegiem wchodzi, gdy którykolwiek z jej noclegów wybrano; pusta lista = niezależna od noclegu |
+| **Noclegi** | wiele (checkboxy) | DODAJĄ jak sporty: pozycja z zaznaczonym noclegiem wchodzi, gdy którykolwiek z jej noclegów wybrano; pusta lista = niezależna od noclegu |
+| **Pora roku** | jeden (radio: Lato / Zima) | OGRANICZA dwojako: (1) sporty niedostępne w tej porze są **wyszarzone** i nie dodają pozycji, nawet gdy zostały zaznaczone; (2) pozycje „tylko lato” / „tylko zima” wchodzą tylko w swojej porze |
+| **Sport** (tagi) | wiele (checkboxy, 2 kolumny) | DODAJĄ: pozycja wchodzi, gdy ma dowolny zaznaczony sport. Rower + Morze = sprzęt rowerowy ∪ „morski” |
 
-Tagi domyślne (14): Rower, Rower ultra, Bieganie, Bieganie ultra, Triathlon ultra, Wspinaczka, Ferraty,
-Góry wysokie i lodowce, Skitury, Pływanie, Góry, Morze, **Zawody**, Pozostałe. „Zawody” to zwykły tag — pozycje startowe
-(numer ×2, pas biegowy, bandaż elastyczny, gwizdek) mają **tylko** ten tag, więc nie wychodzą na trening.
-Pozycje z flagą **„zawsze”** (leki) są na każdej liście niezależnie od tagów. Bez żadnego tagu lista = tylko „zawsze”;
-eksport odmawia. `Ctrl+0` odznacza wszystko. Wybór jest pamiętany między uruchomieniami (po nazwach tagów).
+Sporty w bazie (12): Rower, Rower ultra, Bieganie, Bieganie ultra, Triathlon ultra (lato), Wspinaczka latem (lato),
+Wspinaczka zimą (zima), Ferraty (lato), Góry wysokie i lodowce, Skitury (zima), Pływanie, Morze. Sport bez dopisku jest
+dostępny w obu porach; pory sportu zmienia się w Grupy → Sporty. Dwie logiki pory roku, celowo obie:
+
+- **ten sam sport, inny sezon = ten sam zestaw plus dodatki** (bieganie: zimą dochodzą kurtka, rękawiczki, czapka,
+  miniraczki) → jeden sport dostępny w obu porach + pozycje z flagą „tylko zima”;
+- **inny sezon = inny sprzęt** (wspinaczka) → dwa osobne sporty, każdy dostępny w jednej porze;
+- góry wysokie i lodowce: jeden sport w obu porach, bez pozycji sezonowych — i tak pakuje się zimowo.
+
+Pozycje z flagą **„zawsze”** (leki) są na każdej liście niezależnie od sportów. Bez żadnego sportu lista = tylko „zawsze”;
+eksport odmawia. `Ctrl+0` odznacza wszystko. Wybór jest pamiętany między uruchomieniami (po nazwach sportów).
 
 Pod wyborem podsumowanie (`N pozycji w K kategoriach` + tytuł) i przyciski: **Zapisz PDF… (Ctrl+P)**,
 **Zapisz HTML… (Ctrl+E)**, **Baza sprzętu… (Ctrl+B)**, **Grupy… (Ctrl+G)**.
@@ -93,14 +102,15 @@ Pod wyborem podsumowanie (`N pozycji w K kategoriach` + tytuł) i przyciski: **Z
 
 Lista dokładnie tak, jak trafi na telefon: kategorie → pozycje, uwaga szarym pod nazwą; w nazwie zakładki liczba pozycji.
 Kratka przy pozycji = odhaczone (przy kategorii = cała kategoria); odhaczone są przekreślone, „Ukryj odhaczone” (Ctrl+H)
-chowa je, „Wyczyść” zeruje. Stan w `dane/odhaczenia.json` z kluczem `tagi|kraj|noclegi` — inny zestaw tagów = inna lista.
+chowa je, „Wyczyść” zeruje. Stan w `dane/odhaczenia.json` z kluczem `tagi|kraj|noclegi|pora` — inny zestaw = inna lista.
 Ten stan NIE trafia do HTML/PDF (telefon startuje od zera; w HTML klucz localStorage zależy od parametrów + daty
 generowania, więc nowa lista = czyste odhaczenia). Dwuklik na tekście otwiera pozycję w oknie bazy.
 
 ### Okno „Baza sprzętu” (osobne, szerokie) — Ctrl+B
 
-Matryca: wiersz = pozycja, kolumny (nagłówki pionowe): tagi, `Zawsze` = zawsze na liście (zaznaczenie czyści tagi
-i odwrotnie), `Zagranica` = tylko zagranica, noclegi (puste = niezależna). Dwuklik edytuje tekst, kategoria z listy rozwijanej (można wpisać
+Matryca: wiersz = pozycja, kolumny (nagłówki pionowe): sporty, `Zawsze` = zawsze na liście (zaznaczenie czyści tagi
+i odwrotnie), `Zagranica` = tylko zagranica, `Tylko lato` / `Tylko zima` = pozycja wchodzi wyłącznie w tej porze (jedna
+naraz; bez zaznaczenia = w każdej), noclegi (puste = niezależna). Dwuklik edytuje tekst, kategoria z listy rozwijanej (można wpisać
 nową). `Ctrl+N` dodaje pozycję pod zaznaczoną (kopiuje kategorię i tagi), `Del` usuwa, `Ctrl+↑/↓` przesuwa.
 Baza jest zawsze ułożona blokami wg kolejności kategorii (Grupy → Kategorie): po dodaniu pozycji, zmianie jej kategorii
 i po przestawieniu kategorii sortuje się sama (kolejność wewnątrz kategorii bez zmian), a `Ctrl+↑/↓` działa tylko wewnątrz
@@ -112,54 +122,51 @@ istniejącym leku kopiuje flagę). W bazie autora są jego leki; w bazie z insta
 
 ### Grupy (słowniki) — Ctrl+G
 
-Trzy zakładki: **Tagi / Noclegi / Kategorie**. Dodaj…, Usuń, ▲▼, zmiana nazwy dwuklikiem. Kategorie: kolejność =
+Trzy zakładki: **Sporty (tagi) / Noclegi / Kategorie**. Dodaj…, Usuń, ▲▼, zmiana nazwy dwuklikiem. Pod listą sportów
+checkboxy **Lato / Zima** = pory, w których zaznaczony sport jest dostępny (co najmniej jedna; sporty ograniczone
+sezonowo są na liście na niebiesko). Kategorie: kolejność =
 kolejność sekcji na liście, zmiana nazwy przepisuje wszystkie pozycje, usunąć można tylko pustą kategorię. Usunięcie tagu zdejmuje go ze wszystkich
 pozycji i przenumerowuje indeksy (nieodwracalne po `Ctrl+S`); usunięty nocleg może zrobić z pozycji „niezależną od
-noclegu”. Kraj (Polska/Zagranica) jest stały. Po zmianach matryca i checkboxy przebudowują się same.
+noclegu”. Kraj (Polska/Zagranica) i pora roku (Lato/Zima) są stałe. Po zmianach matryca i checkboxy przebudowują się same.
 
-## Model danych (`dane/sprzet.json`, wersja 3)
+## Model danych (`dane/sprzet.json`, wersja 4)
 
 ```json
-{"wersja": 3,
- "tagi": ["Rower","Rower ultra","Bieganie","Bieganie ultra","Triathlon ultra","Wspinaczka","Ferraty",
-          "Góry wysokie i lodowce","Skitury","Pływanie","Góry","Morze","Zawody","Pozostałe"],
+{"wersja": 4,
+ "tagi": ["Rower","Rower ultra","Bieganie","Bieganie ultra","Triathlon ultra","Wspinaczka latem","Wspinaczka zimą",
+          "Ferraty","Góry wysokie i lodowce","Skitury","Pływanie","Morze"],
  "kraje": ["Polska","Zagranica"],
  "noclegi": ["Kwatera / pensjonat","Camping","Dziko (namiot)"],
+ "pory": ["Lato","Zima"],
+ "tagi_pory": {"Triathlon ultra":["Lato"],"Wspinaczka latem":["Lato"],"Wspinaczka zimą":["Zima"],
+               "Ferraty":["Lato"],"Skitury":["Zima"]},
  "kategorie": ["Dokumenty i formalności", "..."],
- "pozycje": [{"id":"pas-biegowy","kategoria":"Bieganie","nazwa":"Pas biegowy","uwaga":"",
-              "tagi":[12],"zawsze":false,"tylko_zagranica":false,"noclegi":[]},
+ "pozycje": [{"id":"miniraczki-nakadki-na-buty","kategoria":"Obuwie","nazwa":"Miniraczki (nakładki na buty)","uwaga":"",
+              "tagi":[2,3],"zawsze":false,"tylko_zagranica":false,"noclegi":[],"tylko_pora":"Zima"},
              {"id":"lek-przykladowy","kategoria":"Leki","nazwa":"Lek przykładowy","uwaga":"",
-              "tagi":[],"zawsze":true,"tylko_zagranica":false,"noclegi":[]}]}
+              "tagi":[],"zawsze":true,"tylko_zagranica":false,"noclegi":[],"tylko_pora":""}]}
 ```
 
+`tagi_pory` trzyma tylko sporty ograniczone sezonowo (klucz = nazwa sportu, więc zmiana kolejności nic nie psuje;
+zmiana nazwy przepisuje klucz); sport bez wpisu = obie pory. `tylko_pora` pozycji: `""` = każda pora.
 Kolejność `pozycje` = kolejność na liście; `kategorie` = kolejność sekcji. `id` służy do localStorage na telefonie —
 nie zmieniać ręcznie.
 
-Reguła widoczności — dwa warunki naraz:
-- pozycja ma flagę `zawsze` **albo** którykolwiek z zaznaczonych tagów **albo** którykolwiek z zaznaczonych noclegów (wszystko sumuje się),
-- nie jest „tylko zagranica” albo wybrano Zagranica.
+Reguła widoczności — trzy warunki naraz:
+- pozycja ma flagę `zawsze` **albo** którykolwiek z zaznaczonych sportów **dostępnych w wybranej porze** **albo**
+  którykolwiek z zaznaczonych noclegów (wszystko sumuje się),
+- nie jest „tylko zagranica” albo wybrano Zagranica,
+- nie ma `tylko_pora` albo `tylko_pora` = wybrana pora roku.
 
-Pliki v1 (11 „sportów”) i v2 (aktywności + cele + rodzaj) program czyta i migruje w locie (`model.migruj_v1/_v2`);
-zapis idzie jako v3. Cel „Góry wysokie” z v2 zlał się z tagiem „Góry wysokie i lodowce”; pozycje „tylko zawody” dostały
-wyłącznie tag „Zawody”. Archiwum: `zrodla/sprzet_v1.json`, `zrodla/sprzet_v2.json`.
+Pliki v1 (11 „sportów”), v2 (aktywności + cele + rodzaj) i v3 (bez pory roku) program czyta i migruje w locie
+(`model.migruj_v1/_v2/_v3`); zapis idzie jako v4. Migracja v3 → v4 nadaje sportom domyślne pory po nazwie
+(`DOMYSLNE_TAGI_PORY`), pozycjom — brak ograniczenia. Archiwum: `zrodla/sprzet_v1.json`, `zrodla/sprzet_v2.json`.
 
 ## Kontrola po zmianach — `python -m pytest tests`
 
-Liczby z bazy autora (4 leki „zawsze” wchodzą do każdej):
-
-| tagi | kraj / nocleg | pozycji |
-|---|---|---|
-| Góry wysokie i lodowce | zagranica / dziko | 95 |
-| Góry wysokie i lodowce | Polska / kwatera | 78 |
-| Pływanie | Polska / kwatera | 34 |
-| Rower + Pływanie + Morze | zagranica / camping | 80 |
-| Rower + Pływanie + Morze + Zawody | zagranica / camping | 85 |
-| Bieganie ultra → + Zawody | Polska / kwatera | 55 → 60 |
-| Morze | Polska / kwatera | 6 |
-| Zawody | Polska / kwatera | 9 |
-| (nic) | — | 4 |
-
-Po świadomej zmianie danych zaktualizować liczby w `tests/test_model.py` i tutaj.
+Testy to niezmienniki (reguła widoczności liczona niezależnie od `Baza.widoczne`, sumowanie tagów i noclegów, pora roku,
+słowniki, migracje), nie liczby kontrolne — baza może żyć bez poprawiania testów. Wymagają obecności w bazie sportów
+„Skitury” (tylko zima) i „Bieganie” (obie pory) oraz pozycji „Miniraczki” z flagą „tylko zima”.
 
 ## Pułapki
 
@@ -168,11 +175,14 @@ Po świadomej zmianie danych zaktualizować liczby w `tests/test_model.py` i tut
 - Leki są w bazie — przy wysyłaniu komuś PDF/HTML pamiętać, że kategoria „Leki” jest w pliku.
 - Tag „Ferraty” powstał automatycznie jako kopia „Wspinaczka” bez sprzętu czysto linowego (liny, ekspresy, karabinki
   stalowe, Reverso, przyrządy zaciskowe, magnezja, buty wspinaczkowe) — do przejrzenia w matrycy.
-- Tagi „Góry” (Alpenverein, środek na kleszcze) i „Morze” (krem SPF, kąpielówki) mają na start po 2 pozycje — reszta
-  bazy jest sterowana aktywnościami; tagować nimi to, co zależy od miejsca, nie od sportu.
-- Gwizdek: tylko „Góry wysokie i lodowce” + „Zawody” (nie ma go na skiturach ani na ferratach — świadoma decyzja 09/2026).
+- „Morze” to jedyny tag miejsca (krem SPF, kąpielówki, bojka, ręcznik) — reszta bazy jest sterowana sportami; tagować nim
+  to, co zależy od miejsca, nie od sportu.
+- Gwizdek: tylko „Góry wysokie i lodowce” + „Bieganie ultra” (nie ma go na skiturach ani na ferratach — świadoma decyzja 09/2026).
+- Zaznaczony sport, który po zmianie pory roku jest wyszarzony, **zostaje zaznaczony** (nie liczy się do listy); po powrocie
+  do jego pory znów działa. Ustawienia zapamiętują porę roku razem z resztą wyboru.
 
 ## Do zrobienia
 
-- Przejrzeć tag „Ferraty” i tag „Zawody” w matrycy (folia NRC, elektrolity — obowiązkowe na ultra, zostały jako ogólne).
+- Przejrzeć tag „Ferraty” w matrycy (folia NRC, elektrolity — obowiązkowe na ultra, zostały jako ogólne).
 - Rozważyć powrót butów podejściowych (usunięte na rzecz kroksów).
+- Przejrzeć pozycje „tylko lato / tylko zima” poza bieganiem (dziś tylko 4 pozycje zimowe do biegania).

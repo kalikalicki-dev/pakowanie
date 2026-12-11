@@ -1,6 +1,7 @@
 """QAbstractTableModel nad Baza.pozycje — matryca: tekst + kolumny checkbox.
 
-Kolumny: Kategoria | Pozycja | Uwagi | tagi | Zawsze | Zagranica | noclegi (nagłówki checkboxów pionowe — PionowyNaglowek)
+Kolumny: Kategoria | Pozycja | Uwagi | tagi | Zawsze | Zagranica | Tylko lato / Tylko zima | noclegi
+(nagłówki checkboxów pionowe — PionowyNaglowek)
 """
 from __future__ import annotations
 
@@ -32,7 +33,9 @@ class MatrycaModel(QAbstractTableModel):
     @property
     def kol_zagr(self): return self.kol_zawsze + 1
     @property
-    def kol_nocleg0(self): return self.kol_zagr + 1
+    def kol_pora0(self): return self.kol_zagr + 1
+    @property
+    def kol_nocleg0(self): return self.kol_pora0 + len(self.baza.pory)
 
     def rowCount(self, parent=QModelIndex()): return 0 if parent.isValid() else len(self.baza.pozycje)
     def columnCount(self, parent=QModelIndex()): return self.kol_nocleg0 + len(self.baza.noclegi)
@@ -40,11 +43,12 @@ class MatrycaModel(QAbstractTableModel):
     def czy_checkbox(self, col: int) -> bool: return col >= KOL_STALE
 
     def sekcja(self, col: int) -> str:
-        """tag / zawsze / zagr / nocleg / tekst — do szerokości kolumn i legendy."""
+        """tag / zawsze / zagr / pora / nocleg / tekst — do szerokości kolumn i legendy."""
         if col < KOL_STALE: return "tekst"
         if col < self.kol_zawsze: return "tag"
         if col == self.kol_zawsze: return "zawsze"
         if col == self.kol_zagr: return "zagr"
+        if col < self.kol_nocleg0: return "pora"
         return "nocleg"
 
     @staticmethod
@@ -61,6 +65,7 @@ class MatrycaModel(QAbstractTableModel):
             if sek == "tag": return self.baza.tagi[section - KOL_STALE]          # pełna nazwa (nagłówek pionowy)
             if sek == "zawsze": return "Zawsze"
             if sek == "zagr": return "Zagranica"
+            if sek == "pora": return f"Tylko {self.baza.pory[section - self.kol_pora0].lower()}"
             return self.baza.noclegi[section - self.kol_nocleg0]
         if role == Qt.ItemDataRole.ToolTipRole:
             return pelna
@@ -74,6 +79,7 @@ class MatrycaModel(QAbstractTableModel):
         if sek == "tag": return f"Tag {col - KOL_STALE + 1}. {self.baza.tagi[col - KOL_STALE]}"
         if sek == "zawsze": return "Zawsze na liście (niezależnie od tagów — np. leki)"
         if sek == "zagr": return "Tylko zagranica"
+        if sek == "pora": return f"Tylko {self.baza.pory[col - self.kol_pora0].lower()} — pozycja wchodzi wyłącznie w tej porze roku (bez zaznaczenia: w każdej)"
         return f"Nocleg: {self.baza.noclegi[col - self.kol_nocleg0]} — DODAJE jak tag (pozycja wchodzi, gdy wybrano ten nocleg)"
 
     # ---------- dane ----------
@@ -82,11 +88,14 @@ class MatrycaModel(QAbstractTableModel):
         if sek == "tag": return (col - KOL_STALE) in p.tagi
         if sek == "zawsze": return p.zawsze
         if sek == "zagr": return p.tylko_zagranica
+        if sek == "pora": return p.tylko_pora == self.baza.pory[col - self.kol_pora0]
         return (col - self.kol_nocleg0) in p.noclegi
 
     def _ustaw_stan(self, p: Pozycja, col: int, wart: bool) -> None:
         sek = self.sekcja(col)
         if sek == "zagr": p.tylko_zagranica = wart; return
+        if sek == "pora":                                      # jedna pora naraz; odznaczenie = każda pora
+            p.tylko_pora = self.baza.pory[col - self.kol_pora0] if wart else ""; return
         if sek == "zawsze":
             p.zawsze = wart
             if wart: p.tagi.clear()          # „zawsze” wyklucza tagi — odznacz je
@@ -177,7 +186,8 @@ class MatrycaModel(QAbstractTableModel):
         if poz_wz:
             self.baza.dodaj(poz_wz.kategoria, "Nowa pozycja", indeks=nowy,
                             tagi=list(poz_wz.tagi), zawsze=poz_wz.zawsze,
-                            tylko_zagranica=poz_wz.tylko_zagranica, noclegi=list(poz_wz.noclegi))
+                            tylko_zagranica=poz_wz.tylko_zagranica, noclegi=list(poz_wz.noclegi),
+                            tylko_pora=poz_wz.tylko_pora)
         else:
             self.baza.dodaj("Różne", "Nowa pozycja", indeks=nowy)
         self.endInsertRows()

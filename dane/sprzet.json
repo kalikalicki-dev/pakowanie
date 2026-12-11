@@ -1,5 +1,5 @@
 {
- "wersja": 3,
+ "wersja": 4,
  "tagi": [
   "Rower",
   "Rower ultra",
@@ -23,6 +23,27 @@
   "Camping",
   "Dziko (namiot)"
  ],
+ "pory": [
+  "Lato",
+  "Zima"
+ ],
+ "tagi_pory": {
+  "Triathlon ultra": [
+   "Lato"
+  ],
+  "Wspinaczka latem": [
+   "Lato"
+  ],
+  "Wspinaczka zimą": [
+   "Zima"
+  ],
+  "Ferraty": [
+   "Lato"
+  ],
+  "Skitury": [
+   "Zima"
+  ]
+ },
  "kategorie": [
   "Dokumenty i formalności",
   "Elektronika",
@@ -60,7 +81,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": true,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "prawo-jazdy",
@@ -81,7 +103,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": true,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "dowod-rejestracyjny-polisa-oc",
@@ -102,7 +125,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": true,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "karta-ekuz",
@@ -122,7 +146,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": true,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "alpenverein-ubezpieczenie-z-ratownictwem",
@@ -139,7 +164,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": true,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "karta-patnicza-eur",
@@ -160,7 +186,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": true,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "gotowka-pln-za-granica-eur",
@@ -181,7 +208,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "winieta-opaty-drogowe-sk-at-si",
@@ -202,7 +230,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": true,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "potwierdzenie-zapisow-numer-startowy",
@@ -218,7 +247,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "nowa-pozycja",
@@ -232,7 +262,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "powerbank-10-20-ah",
@@ -245,7 +276,8 @@
    "noclegi": [
     1,
     2
-   ]
+   ],
+   "tylko_pora": ""
   },
   {
    "id": "adowarka-usb-wieloportowa-kable-usb-c-i-",
@@ -255,7 +287,8 @@
    "tagi": [],
    "zawsze": true,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "zegarek-sportowy-gps-adowarka",
@@ -265,7 +298,8 @@
    "tagi": [],
    "zawsze": true,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "nowa-pozycja-2",
@@ -275,7 +309,8 @@
    "tagi": [],
    "zawsze": true,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "czoowka-gowna",
@@ -297,7 +332,8 @@
    "noclegi": [
     1,
     2
-   ]
+   ],
+   "tylko_pora": ""
   },
   {
    "id": "czoowka-zapasowa-maa-latarka",
@@ -314,7 +350,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "suchawki",
@@ -324,7 +361,8 @@
    "tagi": [],
    "zawsze": true,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "odtwarzacz-wodoodporny-przewodnictwo-kos",
@@ -336,7 +374,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "kamera-dji-osmo-360",
@@ -346,7 +385,8 @@
    "tagi": [],
    "zawsze": true,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "kamera-dji-osmo-action-5",
@@ -356,7 +396,8 @@
    "tagi": [],
    "zawsze": true,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "do-kamer-akumulatory-selfie-stick-dugi-i",
@@ -376,7 +417,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "dron-akumulatory-kontroler",
@@ -391,7 +433,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "radia-pmr-adowarki",
@@ -406,7 +449,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "mapy-offline-pobrane-na-telefon-i-zegare",
@@ -425,7 +469,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "apteczka-opatrunki-jaowe-plastry",
@@ -446,7 +491,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "bandaz-elastyczny",
@@ -458,7 +504,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "nowa-pozycja-3",
@@ -471,7 +518,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "folia-nrc-140x200-cm",
@@ -481,7 +529,8 @@
    "tagi": [],
    "zawsze": true,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "gwizdek",
@@ -494,7 +543,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "krem-z-filtrem-spf-50-sztyft-na-usta",
@@ -509,7 +559,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "srodek-na-kleszcze-i-owady",
@@ -521,7 +572,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "elektrolity-tabletki-musujace",
@@ -538,7 +590,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "zapalniczka-zapaki-wodoodporne",
@@ -551,7 +604,8 @@
    "noclegi": [
     1,
     2
-   ]
+   ],
+   "tylko_pora": ""
   },
   {
    "id": "abc-lawinowe-detektor-sonda-opata",
@@ -564,7 +618,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "kask-wspinaczkowy",
@@ -578,7 +633,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "kask-rowerowy",
@@ -592,7 +648,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "kask-full-face",
@@ -605,7 +662,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "okulary-przeciwsoneczne-kat-3-4",
@@ -615,7 +673,8 @@
    "tagi": [],
    "zawsze": true,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "gogle-zapasowa-szyba",
@@ -628,7 +687,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "bielizna-termoaktywna-gora",
@@ -645,7 +705,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "kalesony-legginsy-termo",
@@ -658,7 +719,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "polar-midlayer",
@@ -675,7 +737,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "softshell",
@@ -691,7 +754,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "kurtka-hardshell-gore-tex",
@@ -701,7 +765,8 @@
    "tagi": [],
    "zawsze": true,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "kurtka-puchowa-primaloft",
@@ -715,7 +780,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "nowa-pozycja-5",
@@ -727,7 +793,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "spodnie-narciarskie-skiturowe",
@@ -739,7 +806,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "spodnie-trekkingowe-softshell",
@@ -753,7 +821,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "spodnie-do-biegania-dugie",
@@ -766,7 +835,50 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
+  },
+  {
+   "id": "kurtka-do-biegania-zimowa-wiatroszczelna",
+   "kategoria": "Odzież",
+   "nazwa": "Kurtka do biegania zimowa (wiatroszczelna)",
+   "uwaga": "",
+   "tagi": [
+    2,
+    3
+   ],
+   "zawsze": false,
+   "tylko_zagranica": false,
+   "noclegi": [],
+   "tylko_pora": "Zima"
+  },
+  {
+   "id": "rekawiczki-biegowe-cienkie",
+   "kategoria": "Odzież",
+   "nazwa": "Rękawiczki biegowe cienkie",
+   "uwaga": "",
+   "tagi": [
+    2,
+    3
+   ],
+   "zawsze": false,
+   "tylko_zagranica": false,
+   "noclegi": [],
+   "tylko_pora": "Zima"
+  },
+  {
+   "id": "czapka-opaska-biegowa",
+   "kategoria": "Odzież",
+   "nazwa": "Czapka / opaska biegowa",
+   "uwaga": "",
+   "tagi": [
+    2,
+    3
+   ],
+   "zawsze": false,
+   "tylko_zagranica": false,
+   "noclegi": [],
+   "tylko_pora": "Zima"
   },
   {
    "id": "spodnie-do-biegania-z-ochraniaczami",
@@ -778,7 +890,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "ochraniacze-na-nadgarstki",
@@ -790,7 +903,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "ochraniacze-na-kostki",
@@ -802,7 +916,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "spodenki-do-biegania-krotkie",
@@ -816,7 +931,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "koszulka-techniczna-x2",
@@ -834,7 +950,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "spodenki-rowerowe-z-wkadka",
@@ -848,7 +965,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "koszulka-rowerowa",
@@ -862,7 +980,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "bluza-kurtka-rowerowa",
@@ -876,7 +995,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "kamizelka-odblaskowa",
@@ -888,7 +1008,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "rekawiczki-rowerowe",
@@ -901,7 +1022,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "rekawice-zimowe-cienkie-pod-spod",
@@ -915,7 +1037,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "nowa-pozycja-6",
@@ -927,7 +1050,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "czapka-ciepa",
@@ -941,7 +1065,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "buff-komin-x2",
@@ -951,7 +1076,8 @@
    "tagi": [],
    "zawsze": true,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "skarpety-biegowe-x2",
@@ -965,7 +1091,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "skarpety-rowerowe-x2",
@@ -979,7 +1106,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "skarpety-narciarskie-x2",
@@ -993,7 +1121,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "skarpetki-ogrzewane-na-baterie",
@@ -1007,7 +1136,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "bielizna-zapasowa",
@@ -1017,7 +1147,8 @@
    "tagi": [],
    "zawsze": true,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "ubranie-na-zmiane-po-wysiku",
@@ -1033,7 +1164,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "stuptuty-getry",
@@ -1046,7 +1178,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "buty-trailowe",
@@ -1061,7 +1194,22 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
+  },
+  {
+   "id": "miniraczki-nakadki-na-buty",
+   "kategoria": "Obuwie",
+   "nazwa": "Miniraczki (nakładki na buty)",
+   "uwaga": "",
+   "tagi": [
+    2,
+    3
+   ],
+   "zawsze": false,
+   "tylko_zagranica": false,
+   "noclegi": [],
+   "tylko_pora": "Zima"
   },
   {
    "id": "buty-rowerowe-spd",
@@ -1075,7 +1223,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "buty-skiturowe",
@@ -1087,7 +1236,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "buty-wysokogorskie-pod-raki-automat",
@@ -1100,7 +1250,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "buty-wspinaczkowe",
@@ -1112,7 +1263,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "kroksy",
@@ -1122,7 +1274,8 @@
    "tagi": [],
    "zawsze": true,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "suszarka-do-butow",
@@ -1138,7 +1291,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "plecak-lawinowy-airbag-elektryczny",
@@ -1151,7 +1305,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "plecak-biegowy-12-20-l-kamizelka",
@@ -1167,7 +1322,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "plecak-mammut-45-l",
@@ -1180,7 +1336,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "lekki-plecak-wspinaczkowy-letni",
@@ -1192,7 +1349,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "sakwy-torby-bikepacking",
@@ -1204,7 +1362,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "torba-na-basen",
@@ -1216,7 +1375,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "kije-biegowe-skadane",
@@ -1229,7 +1389,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "miekkie-flaski-bidony-x2",
@@ -1243,7 +1404,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "pas-biegowy",
@@ -1256,7 +1418,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "rower-przeglad-przed-wyjazdem",
@@ -1270,7 +1433,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "bidony-x2-koszyki",
@@ -1284,7 +1448,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "licznik-uchwyt-adowarka",
@@ -1298,7 +1463,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "swiata-przod-i-ty-adowarka",
@@ -1312,7 +1478,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "zapiecie-do-roweru",
@@ -1324,7 +1491,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "pompka-podogowa-duza",
@@ -1338,7 +1506,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "pompka-maa-co2-naboje",
@@ -1352,7 +1521,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "detki-nowe-x2",
@@ -1366,7 +1536,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "yzki-do-opon",
@@ -1380,7 +1551,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "zestaw-atek-knoty-tubeless",
@@ -1392,7 +1564,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "opona-zapasowa",
@@ -1404,7 +1577,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "klucze-imbusowe-multitool-rowerowy",
@@ -1418,7 +1592,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "kombinerki-trytytki",
@@ -1432,7 +1607,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "smar-do-ancucha-szmata",
@@ -1446,7 +1622,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "numer-startowy-mocowania-opaski-agrafki",
@@ -1460,7 +1637,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "narty-wiazania",
@@ -1472,7 +1650,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "foki-zapasowy-klej",
@@ -1484,7 +1663,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "kije-z-duzymi-talerzykami",
@@ -1497,7 +1677,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "harszle",
@@ -1509,7 +1690,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "raki",
@@ -1523,7 +1705,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "czekan",
@@ -1536,7 +1719,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "dziaby-narzedzia-lodowe",
@@ -1549,7 +1733,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "sruby-lodowe",
@@ -1562,7 +1747,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "wosk",
@@ -1574,7 +1760,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "kapielowki",
@@ -1587,7 +1774,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "czepek",
@@ -1600,7 +1788,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "okulary-basenowe-zapasowe",
@@ -1612,7 +1801,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "okulary-open-water-szerokie-pole-lustrza",
@@ -1625,7 +1815,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "pianka-do-pywania",
@@ -1638,7 +1829,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "bojka-asekuracyjna-z-sucha-kieszenia",
@@ -1651,7 +1843,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "petwy",
@@ -1663,7 +1856,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "apki-paddles",
@@ -1675,7 +1869,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "rurka-czoowa",
@@ -1687,7 +1882,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "deska-pull-buoy",
@@ -1699,7 +1895,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "uprzaz-x2",
@@ -1713,7 +1910,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "uprzaz-lekka-lodowcowa",
@@ -1725,7 +1923,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "zestaw-ferratowy-z-absorberem-x2",
@@ -1737,7 +1936,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "lina-dynamiczna",
@@ -1751,7 +1951,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "lina-statyczna",
@@ -1763,7 +1964,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "lina-lodowcowa-30-50-m",
@@ -1775,7 +1977,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "repsznur-lina-pomocnicza-10-m",
@@ -1790,7 +1993,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "tasmy-i-petle-x4",
@@ -1805,7 +2009,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "ekspresy-x9",
@@ -1818,7 +2023,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "karabinki-hms-x4",
@@ -1833,7 +2039,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "karabinki-stalowe",
@@ -1845,7 +2052,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "reverso-przyrzad-asekuracyjny",
@@ -1860,7 +2068,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "przyrzady-zaciskowe-tibloc-micro-traxion",
@@ -1874,7 +2083,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "bloczek-rolki-do-wyciagania",
@@ -1886,7 +2096,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "magnezja-woreczek",
@@ -1898,7 +2109,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "namiot-sledzie-odciagi",
@@ -1911,7 +2123,8 @@
    "noclegi": [
     1,
     2
-   ]
+   ],
+   "tylko_pora": ""
   },
   {
    "id": "spiwor",
@@ -1924,7 +2137,8 @@
    "noclegi": [
     1,
     2
-   ]
+   ],
+   "tylko_pora": ""
   },
   {
    "id": "karimata-materac",
@@ -1937,7 +2151,8 @@
    "noclegi": [
     1,
     2
-   ]
+   ],
+   "tylko_pora": ""
   },
   {
    "id": "pachta-biwakowa-kokon-awaryjny",
@@ -1952,7 +2167,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "kuchenka-gazowa-jetboil",
@@ -1965,7 +2181,8 @@
    "noclegi": [
     1,
     2
-   ]
+   ],
+   "tylko_pora": ""
   },
   {
    "id": "kartusze-gazowe-x2",
@@ -1978,7 +2195,8 @@
    "noclegi": [
     1,
     2
-   ]
+   ],
+   "tylko_pora": ""
   },
   {
    "id": "menazki-sztucce-kubek",
@@ -1991,7 +2209,8 @@
    "noclegi": [
     1,
     2
-   ]
+   ],
+   "tylko_pora": ""
   },
   {
    "id": "ostry-noz-maa-deska",
@@ -2005,7 +2224,8 @@
     0,
     1,
     2
-   ]
+   ],
+   "tylko_pora": ""
   },
   {
    "id": "zmywak-pyn-reczniki-papierowe",
@@ -2017,7 +2237,8 @@
    "tylko_zagranica": false,
    "noclegi": [
     1
-   ]
+   ],
+   "tylko_pora": ""
   },
   {
    "id": "siedzisko-kawaek-karimaty",
@@ -2029,7 +2250,8 @@
    "tylko_zagranica": false,
    "noclegi": [
     1
-   ]
+   ],
+   "tylko_pora": ""
   },
   {
    "id": "papier-toaletowy-worek-na-smieci",
@@ -2047,7 +2269,8 @@
    "tylko_zagranica": false,
    "noclegi": [
     2
-   ]
+   ],
+   "tylko_pora": ""
   },
   {
    "id": "karty-kosci-gry-planszowe",
@@ -2060,7 +2283,8 @@
    "noclegi": [
     0,
     1
-   ]
+   ],
+   "tylko_pora": ""
   },
   {
    "id": "recznik-szybkoschnacy",
@@ -2072,7 +2296,8 @@
    "tylko_zagranica": false,
    "noclegi": [
     2
-   ]
+   ],
+   "tylko_pora": ""
   },
   {
    "id": "nowa-pozycja-4",
@@ -2089,7 +2314,8 @@
    "noclegi": [
     0,
     1
-   ]
+   ],
+   "tylko_pora": ""
   },
   {
    "id": "kosmetyczka-szczoteczka-pasta-zel-dezodo",
@@ -2099,7 +2325,8 @@
    "tagi": [],
    "zawsze": true,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "chusteczki-nawilzane",
@@ -2109,7 +2336,8 @@
    "tagi": [],
    "zawsze": true,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "krem-ochronny-do-twarzy",
@@ -2122,7 +2350,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "perfumy",
@@ -2134,7 +2363,8 @@
    "tylko_zagranica": false,
    "noclegi": [
     0
-   ]
+   ],
+   "tylko_pora": ""
   },
   {
    "id": "worki-na-mokre-i-brudne-rzeczy",
@@ -2144,7 +2374,8 @@
    "tagi": [],
    "zawsze": true,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "tasma-naprawcza-duct-tape",
@@ -2156,7 +2387,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "zele-i-batony-energetyczne",
@@ -2172,7 +2404,8 @@
    ],
    "zawsze": false,
    "tylko_zagranica": false,
-   "noclegi": []
+   "noclegi": [],
+   "tylko_pora": ""
   },
   {
    "id": "nowa-pozycja-7",
@@ -2186,7 +2419,8 @@
    "tylko_zagranica": false,
    "noclegi": [
     2
-   ]
+   ],
+   "tylko_pora": ""
   }
  ]
 }

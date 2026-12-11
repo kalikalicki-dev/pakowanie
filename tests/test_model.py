@@ -10,7 +10,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from app.model import KATEGORIA_LEKI, TAG_ZAWODY, Baza, Wybor, migruj_v1, migruj_v2  # noqa: E402
+from app.model import DOMYSLNE_TAGI_PORY, KATEGORIA_LEKI, TAG_ZAWODY, Baza, Wybor, migruj_v1, migruj_v2, migruj_v3  # noqa: E402
 
 DANE = ROOT / "dane" / "sprzet.json"
 DANE_V1 = ROOT / "zrodla" / "sprzet_v1.json"
@@ -22,9 +22,18 @@ def baza():
     return Baza.wczytaj(DANE)
 
 
-def wyb(baza, tagi=(), zagr=False, noclegi=()) -> Wybor:
+def wyb(baza, tagi=(), zagr=False, noclegi=(), pora="Lato") -> Wybor:
     T = {n: i for i, n in enumerate(baza.tagi)}
-    return Wybor.z([T[t] for t in tagi], zagr, noclegi)
+    return Wybor.z([T[t] for t in tagi], zagr, noclegi, pora)
+
+
+def oczek(baza, tagi=(), zagr=False, noclegi=(), pora="Lato") -> set[str]:
+    """Reguła widoczności policzona „ręcznie”, niezależnie od Baza.widoczne — wzorzec dla testów."""
+    T = {n: i for i, n in enumerate(baza.tagi)}
+    t = {T[x] for x in tagi if baza.tag_dostepny(T[x], pora)}
+    return {p.id for p in baza.pozycje
+            if (p.zawsze or t & set(p.tagi) or set(noclegi) & set(p.noclegi))
+            and (zagr or not p.tylko_zagranica) and (not p.tylko_pora or p.tylko_pora == pora)}
 
 
 def ids(baza, *a, **k) -> set[str]:
@@ -39,8 +48,7 @@ def test_pusty_wybor_to_tylko_zawsze(baza):
 def test_sam_nocleg_dodaje(baza):
     """Bez tagów wchodzą pozycje „zawsze” i pozycje z wybranym noclegiem (nocleg sumuje się jak tag)."""
     for n in range(len(baza.noclegi)):
-        oczek = {p.id for p in baza.pozycje if (p.zawsze or n in p.noclegi) and not p.tylko_zagranica}
-        assert ids(baza, [], False, [n]) == oczek
+        assert ids(baza, [], False, [n]) == oczek(baza, [], False, [n])
 
 
 def test_noclegi_sumuja_sie(baza):
@@ -63,17 +71,46 @@ def test_tagi_sumuja_sie(baza):
 def test_nocleg_sumuje_sie(baza):
     """Nocleg działa jak tag: lista(tagi, nocleg) = lista(tagi, bez noclegu) ∪ lista(sam nocleg)."""
     for n in range(len(baza.noclegi)):
-        sam_nocleg = {p.id for p in baza.pozycje if n in p.noclegi and not p.tylko_zagranica}
         for tag in baza.tagi:
-            bez = {p.id for p in baza.pozycje if (p.zawsze or baza.tagi.index(tag) in p.tagi) and not p.tylko_zagranica}
-            assert ids(baza, [tag], False, [n]) == bez | sam_nocleg
+            for pora in baza.pory:
+                assert ids(baza, [tag], False, [n], pora) == oczek(baza, [tag], False, [n], pora)
+
+
+def test_pora_roku(baza):
+    """Tag niedostępny w porze nie dodaje nic; pozycja „tylko zima” wchodzi tylko zimą; reguła = wzorzec ręczny."""
+    for tag in baza.tagi:
+        for pora in baza.pory:
+            assert ids(baza, [tag], pora=pora) == oczek(baza, [tag], pora=pora)
+            if not baza.tag_dostepny(baza.tagi.index(tag), pora):
+                assert ids(baza, [tag], pora=pora) == ids(baza, pora=pora)        # jak bez tagu
+    assert not baza.tag_dostepny(baza.tagi.index("Skitury"), "Lato") and baza.tag_dostepny(baza.tagi.index("Skitury"), "Zima")
+    assert baza.tag_dostepny(baza.tagi.index("Bieganie"), "Lato") and baza.tag_dostepny(baza.tagi.index("Bieganie"), "Zima")
+    zima = [p.id for p in baza.pozycje if p.tylko_pora == "Zima"]
+    assert zima and baza.szukaj("Miniraczki").id in zima
+    lato_b, zima_b = ids(baza, ["Bieganie"], pora="Lato"), ids(baza, ["Bieganie"], pora="Zima")
+    assert zima_b > lato_b and zima_b - lato_b == {i for i in zima if baza.tagi.index("Bieganie") in baza.szukaj_id(i).tagi}
+    assert baza.efektywny(wyb(baza, ["Skitury", "Bieganie"], pora="Lato")).tagi == {baza.tagi.index("Bieganie")}
+    for p in baza.pozycje:
+        assert p.tylko_pora in ("", *baza.pory), p.nazwa
+
+
+def test_pory_tagu_grupy():
+    b = Baza.wczytaj(DANE)
+    i = b.tagi.index("Skitury"); assert b.pory_tagu(i) == ["Zima"]
+    b.ustaw_pory_tagu(i, ["Zima", "Lato"]); assert "Skitury" not in b.tagi_pory and b.pory_tagu(i) == b.pory
+    with pytest.raises(ValueError):
+        b.ustaw_pory_tagu(i, [])
+    b.ustaw_pory_tagu(i, ["Zima"]); b.nazwij_tag("tagi", i, "Skitouring"); assert b.tagi_pory == {**b.tagi_pory, "Skitouring": ["Zima"]} and "Skitury" not in b.tagi_pory
+    b.usun_tag("tagi", i); assert "Skitouring" not in b.tagi_pory
+    d = b.do_dict(); assert set(d["tagi_pory"]) <= set(d["tagi"])
 
 
 def test_zagranica_tylko_doklada(baza):
     for tag in baza.tagi:
         for n in range(len(baza.noclegi)):
-            pl, zagr = ids(baza, [tag], False, [n]), ids(baza, [tag], True, [n])
-            assert zagr >= pl
+            for pora in baza.pory:
+                pl, zagr = ids(baza, [tag], False, [n], pora), ids(baza, [tag], True, [n], pora)
+                assert zagr >= pl
     tylko_zagr = {p.id for p in baza.pozycje if p.tylko_zagranica}
     assert not (ids(baza, list(baza.tagi), False, 0) & tylko_zagr)
 
@@ -125,10 +162,11 @@ def test_tytul_i_klucz(baza):
     a, b = baza.tagi[0], baza.tagi[-1]
     w = wyb(baza, [b, a], True, [2, 0])
     assert baza.tytul(w, datetime.date(2026, 9, 18)) == f"{a} + {b} · 2026-09-18"
-    assert baza.opis_wyboru(w) == f"{a} + {b} · Zagranica · {baza.noclegi[0]} + {baza.noclegi[2]}"
-    assert baza.opis_wyboru(wyb(baza, [a])) == f"{a} · Polska"
+    assert baza.opis_wyboru(w) == f"{a} + {b} · Zagranica · {baza.noclegi[0]} + {baza.noclegi[2]} · Lato"
+    assert baza.opis_wyboru(wyb(baza, [a], pora="Zima")) == f"{a} · Polska · Zima"
     assert Wybor.z([3, 1], True, [2, 0]) == Wybor.z([1, 3], True, [0, 2])
-    assert Wybor.z([3, 1], True, [2, 0]).klucz() == "t1,3|z1|n0,2"
+    assert Wybor.z([3, 1], True, [2, 0]).klucz() == "t1,3|z1|n0,2|plato"
+    assert Wybor.z([3], False, [], "Zima").klucz() == "t3|z0|n|pzima"
     assert Wybor.z([], False, 1) == Wybor.z([], False, [1])           # stare wywołanie z jednym noclegiem
     assert Wybor().pusty() and not w.pusty() and not Wybor.z([], False, [1]).pusty()
 
@@ -158,7 +196,8 @@ def test_roundtrip(tmp_path, baza):
     b2 = Baza.wczytaj(out)
     assert [p.__dict__ for p in b2.pozycje] == [p.__dict__ for p in baza.pozycje]
     assert b2.tagi == baza.tagi and b2.noclegi == baza.noclegi and b2.kategorie == baza.kategorie
-    assert json.loads(out.read_text(encoding="utf-8"))["wersja"] == 3
+    assert b2.tagi_pory == baza.tagi_pory and b2.pory == baza.pory
+    assert json.loads(out.read_text(encoding="utf-8"))["wersja"] == 4
 
 
 def test_dodaj_nadaje_unikalne_id():
@@ -261,3 +300,7 @@ def test_migruj_v2_nowa_aktywnosc_doklejona():
     t = v3["tagi"]; assert t[:14] == Baza().tagi and t[14] == "Kajak"
     assert v3["pozycje"][0]["tagi"] == sorted([t.index("Kajak"), t.index("Morze")])
     assert v3["pozycje"][1]["tagi"] == [t.index(TAG_ZAWODY)]
+    v4 = migruj_v3(v3)
+    assert v4["wersja"] == 4 and v4["pory"] == ["Lato", "Zima"] and all(p["tylko_pora"] == "" for p in v4["pozycje"])
+    assert v4["tagi_pory"] == {k: v for k, v in DOMYSLNE_TAGI_PORY.items() if k in t}
+    b = Baza.z_dict(v3); assert b.tagi_pory["Skitury"] == ["Zima"]      # v3 czytany wprost też migruje
